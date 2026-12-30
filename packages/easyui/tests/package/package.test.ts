@@ -64,6 +64,8 @@ describe('TypeScript', () => {
             noPropertyAccessFromIndexSignature: true,
             // Some of the routers do not pass this in the oldest way.
             skipLibCheck: how === ModuleResolutionKind.Node10,
+            // TypeScript 6 still knows node10, but wants to hear that this is meant.
+            ...(how === ModuleResolutionKind.Node10 && { ignoreDeprecations: '6.0' }),
             esModuleInterop: true,
             types: ['react'],
             noEmit: true,
