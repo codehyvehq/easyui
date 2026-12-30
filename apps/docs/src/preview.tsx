@@ -1,6 +1,6 @@
 /**
  * One example by itself, for the frames of the site and for the visual tests:
- * `preview.html?example=button&theme=dark`.
+ * `preview.html?example=button&theme=dark`. And the pictures of the README: `?picture=social`.
  */
 import { createRoot } from 'react-dom/client';
 
@@ -32,7 +32,12 @@ document.addEventListener('click', (event) => {
     if ((event.target as Element).closest('a[href]')) event.preventDefault();
 });
 
-if (entry) {
+const picture = query.get('picture');
+
+if (picture) {
+    const { Picture } = await import('./readme-picture.tsx');
+    createRoot(root).render(<Picture isSocial={picture === 'social'} />);
+} else if (entry) {
     document.title = entry.name;
     if (!entry.bare) root.className = 'p-6';
     const Example = await loadExample(entry);

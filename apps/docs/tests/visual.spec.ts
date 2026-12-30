@@ -32,3 +32,14 @@ for (const { slug, width, height, opens } of catalog) {
         });
     }
 }
+
+// The README shows these pictures, with light or dark chosen by the reader's device.
+for (const name of ['banner-light', 'banner-dark', 'social']) {
+    test(`the picture ${name} of the README is up to date`, async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: name === 'social' ? 640 : 520 });
+        await page.goto(`/preview.html?picture=${name}&theme=${name === 'banner-dark' ? 'dark' : 'light'}`);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await loadFonts(page);
+        await expect(page).toHaveScreenshot(`readme-${name}.png`, { omitBackground: true });
+    });
+}

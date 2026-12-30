@@ -43,7 +43,7 @@ function Card({ title, children, className }: { title?: string; children: ReactN
     );
 }
 
-function Controls() {
+export function Controls() {
     return (
         <Card className="flex flex-col gap-4 p-4">
             <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ function Controls() {
     );
 }
 
-function Received() {
+export function Received() {
     const [months, setMonths] = useState('6');
     const all = [22, 25, 24, 28, 27, 30, 31, 34, 33, 39, 43, 48];
     const names = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
@@ -109,7 +109,7 @@ const settings = [
     { name: 'Product news', about: 'About once a month.', isOn: false },
 ];
 
-function Emails() {
+export function Emails() {
     const id = useId();
     return (
         <Card title="Emails">
@@ -142,7 +142,7 @@ function Dates() {
     );
 }
 
-const Notifications = () => (
+export const Notifications = () => (
     <Card>
         <NotificationList
             onReadAll={() => {}}
@@ -191,7 +191,7 @@ const Notifications = () => (
     </Card>
 );
 
-const Cards = () => (
+export const Cards = () => (
     <Card title="Ways to pay">
         <div className="mt-1 divide-y divide-line-2">
             <PaymentMethod brand="Visa" last4="4242" expires="11/2028" isDefault />
@@ -201,7 +201,7 @@ const Cards = () => (
     </Card>
 );
 
-const Usage = () => (
+export const Usage = () => (
     <UsageCard
         period="March"
         action={
@@ -218,7 +218,7 @@ const Usage = () => (
     />
 );
 
-const Invite = () => (
+export const Invite = () => (
     <Card title="Invite your team" className="[&_form]:p-4 [&_form]:pt-3">
         <InviteMembers
             seatsLeft={13}

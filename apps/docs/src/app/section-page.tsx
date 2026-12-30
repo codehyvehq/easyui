@@ -8,7 +8,7 @@ import { useTheme } from './theme.ts';
 const about = summaries as Record<string, string>;
 
 /** The pictures of the visual tests. A test fails when one is no longer true, so they always are. */
-const pictures = import.meta.glob<string>('../../tests/baselines/*.png', {
+const pictures = import.meta.glob<string>(['../../tests/baselines/*.png', '!**/readme-*.png'], {
     query: '?url',
     import: 'default',
     eager: true,

@@ -15,7 +15,8 @@ Find things by role and name, as a person would, and never by class. Test what h
 ## Pictures
 
 `pnpm test:visual` draws each example and compares it with `apps/docs/tests/baselines`. No pixel may
-differ.
+differ. The README shows some of these pictures and its banner is one of them, so they stay true to
+the components.
 
 The first time, install the browser with `pnpm --filter docs exec playwright install chromium`.
 

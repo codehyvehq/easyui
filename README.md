@@ -1,3 +1,7 @@
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="apps/docs/tests/baselines/readme-banner-dark.png" /><img src="apps/docs/tests/baselines/readme-banner-light.png" alt="Easy UI: everything a SaaS product is made of" /></picture>
+</p>
+
 # Easy UI
 
 React components, tokens and page patterns for the software people work in all day: the admin panel,
@@ -10,6 +14,26 @@ dark, written in TypeScript.
 - **22 blocks** to copy: whole pages from sign-in to billing, and larger tables and forms.
 - **Any React framework**: Inertia, Next.js, React Router and TanStack have their own entry point.
 - **Tokens** for Tailwind CSS v4, and a compiled style sheet for apps without it.
+
+## See it
+
+Every picture is a block: a whole page made of the kit, with sample content. Click one for its code.
+
+<a href="apps/docs/src/blocks/overview-page.tsx"><picture><source media="(prefers-color-scheme: dark)" srcset="apps/docs/tests/baselines/overview-page-dark.png" /><img src="apps/docs/tests/baselines/overview-page-light.png" alt="The overview of an app: key figures, a chart, what needs attention and the latest payments" /></picture></a>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="apps/docs/src/blocks/list-page.tsx"><picture><source media="(prefers-color-scheme: dark)" srcset="apps/docs/tests/baselines/list-page-dark.png" /><img src="apps/docs/tests/baselines/list-page-light.png" alt="A table of records with search, filters and pages" /></picture></a><br /><b>A list</b></td>
+<td width="50%" valign="top"><a href="apps/docs/src/blocks/sign-in-page.tsx"><picture><source media="(prefers-color-scheme: dark)" srcset="apps/docs/tests/baselines/sign-in-page-dark.png" /><img src="apps/docs/tests/baselines/sign-in-page-light.png" alt="A sign-in page with Google, a passkey, single sign-on and a password" /></picture></a><br /><b>Signing in</b></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="apps/docs/src/blocks/record-page.tsx"><picture><source media="(prefers-color-scheme: dark)" srcset="apps/docs/tests/baselines/record-page-dark.png" /><img src="apps/docs/tests/baselines/record-page-light.png" alt="The page of one customer with its details and history" /></picture></a><br /><b>One record</b></td>
+<td width="50%" valign="top"><a href="apps/docs/src/blocks/settings-page.tsx"><picture><source media="(prefers-color-scheme: dark)" srcset="apps/docs/tests/baselines/settings-page-dark.png" /><img src="apps/docs/tests/baselines/settings-page-light.png" alt="The settings of a workspace beside their menu" /></picture></a><br /><b>Settings</b></td>
+</tr>
+</table>
+
+There are 22 blocks, also for billing, plans, members, security and first steps. `pnpm dev` shows
+them all, at the width of a desktop, a tablet and a phone.
 
 ## Use it
 
