@@ -7,7 +7,7 @@ import {
     StepperSeparator,
     StepperTitle,
     StepperTrigger,
-} from 'easyuikit';
+} from 'easyui';
 
 const Demo = () => (
     <div className="flex flex-col gap-8">

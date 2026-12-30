@@ -1,4 +1,4 @@
-import { Tag } from 'easyuikit';
+import { Tag } from 'easyui';
 
 const Demo = () => (
     <div className="flex flex-wrap gap-2">

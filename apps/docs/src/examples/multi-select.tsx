@@ -1,4 +1,4 @@
-import { MultiSelect } from 'easyuikit';
+import { MultiSelect } from 'easyui';
 
 const Demo = () => (
     <MultiSelect

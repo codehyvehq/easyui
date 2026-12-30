@@ -7,7 +7,7 @@ import {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
-} from 'easyuikit';
+} from 'easyui';
 import { ExternalLinkIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from 'lucide-react';
 import { useState } from 'react';
 

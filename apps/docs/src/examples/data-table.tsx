@@ -9,7 +9,7 @@ import {
     ListCard,
     RowActionsMenu,
     SearchInput,
-} from 'easyuikit';
+} from 'easyui';
 import { BanIcon, DownloadIcon, PlusIcon, SendIcon } from 'lucide-react';
 import { useState } from 'react';
 

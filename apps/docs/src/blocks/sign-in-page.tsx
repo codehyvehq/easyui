@@ -22,7 +22,7 @@ import {
     StatDescription,
     StatLabel,
     StatValue,
-} from 'easyuikit';
+} from 'easyui';
 import { BuildingIcon, KeyIcon, ReceiptTextIcon, UsersIcon } from 'lucide-react';
 
 const Legal = () => (

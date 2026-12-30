@@ -1,4 +1,4 @@
-import { CopyField } from 'easyuikit';
+import { CopyField } from 'easyui';
 
 const Demo = () => (
     <div className="flex max-w-md flex-col gap-3">

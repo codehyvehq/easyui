@@ -1,4 +1,4 @@
-import { AppLink, PageHeader } from 'easyuikit';
+import { AppLink, PageHeader } from 'easyui';
 
 import { catalog, type CatalogEntry, type CatalogSection } from '../catalog.ts';
 import summaries from '../generated/summaries.json';
@@ -50,7 +50,7 @@ function Card({ entry }: { entry: CatalogEntry }) {
 export function SectionPage({ section }: { section: CatalogSection }) {
     return (
         <div className="flex flex-col gap-8">
-            <title>{`${section.name} · Easy UI Kit`}</title>
+            <title>{`${section.name} · Easy UI`}</title>
             <meta name="description" content={section.about} />
             <PageHeader title={section.name} description={section.about} />
             {section.groups.map((group) => (

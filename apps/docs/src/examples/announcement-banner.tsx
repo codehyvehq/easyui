@@ -1,4 +1,4 @@
-import { AnnouncementBanner, BannerAction } from 'easyuikit';
+import { AnnouncementBanner, BannerAction } from 'easyui';
 
 const Demo = () => (
     <div className="-mx-6">

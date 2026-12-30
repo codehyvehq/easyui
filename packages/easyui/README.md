@@ -1,26 +1,26 @@
-# easyuikit
+# easyui
 
 React components, tokens and page patterns for SaaS products, in light and dark.
 
 ```sh
-pnpm add easyuikit
+pnpm add easyui
 ```
 
 With Tailwind CSS v4:
 
 ```css
 @import 'tailwindcss';
-@import 'easyuikit/tailwind.css';
+@import 'easyui/tailwind.css';
 ```
 
 Without it:
 
 ```tsx
-import 'easyuikit/styles.css';
+import 'easyui/styles.css';
 ```
 
 ```tsx
-import { Button } from 'easyuikit';
+import { Button } from 'easyui';
 
 export const Save = () => <Button>Save changes</Button>;
 ```
@@ -31,12 +31,11 @@ export const Save = () => <Button>Save changes</Button>;
 ## Your framework
 
 Put `EasyUIProvider` around the app and every link goes through its router. It comes from
-`easyuikit/inertia`, `easyuikit/next`, `easyuikit/react-router` or `easyuikit/tanstack-router`,
-together with `useCurrentPath` and `useNavigateTo`. For another router, give its link to
-`LinkProvider`.
+`easyui/inertia`, `easyui/next`, `easyui/react-router` or `easyui/tanstack-router`, together with
+`useCurrentPath` and `useNavigateTo`. For another router, give its link to `LinkProvider`.
 
 ```tsx
-import { EasyUIProvider } from 'easyuikit/inertia';
+import { EasyUIProvider } from 'easyui/inertia';
 
 createInertiaApp({ withApp: (app) => <EasyUIProvider>{app}</EasyUIProvider> });
 ```

@@ -1,4 +1,4 @@
-import { FileField } from 'easyuikit';
+import { FileField } from 'easyui';
 
 const Demo = () => (
     <div className="grid max-w-md gap-3">

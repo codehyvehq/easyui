@@ -1,4 +1,4 @@
-import { TimeInput } from 'easyuikit';
+import { TimeInput } from 'easyui';
 
 const Demo = () => <TimeInput aria-label="Starts at" defaultValue="09:30" hourCycle={12} />;
 

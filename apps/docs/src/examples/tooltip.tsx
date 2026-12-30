@@ -1,4 +1,4 @@
-import { Button, Kbd, Tooltip, TooltipContent, TooltipTrigger } from 'easyuikit';
+import { Button, Kbd, Tooltip, TooltipContent, TooltipTrigger } from 'easyui';
 import { ArchiveIcon } from 'lucide-react';
 
 const Demo = () => (

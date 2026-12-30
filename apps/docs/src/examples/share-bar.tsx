@@ -1,4 +1,4 @@
-import { ShareBar } from 'easyuikit';
+import { ShareBar } from 'easyui';
 
 const Demo = () => (
     <ShareBar

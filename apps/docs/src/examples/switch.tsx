@@ -1,4 +1,4 @@
-import { Label, Switch } from 'easyuikit';
+import { Label, Switch } from 'easyui';
 
 const Demo = () => (
     <div className="flex items-center gap-6">

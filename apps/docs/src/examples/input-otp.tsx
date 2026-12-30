@@ -1,4 +1,4 @@
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from 'easyuikit';
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from 'easyui';
 
 const Demo = () => (
     <InputOTP maxLength={6} defaultValue="4821" aria-label="One-time code">

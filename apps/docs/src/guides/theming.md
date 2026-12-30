@@ -5,7 +5,7 @@ changes with it. `applyTheme` does it for you, follows the device with `'system'
 choice in a cookie.
 
 ```tsx
-import { applyTheme } from 'easyuikit';
+import { applyTheme } from 'easyui';
 
 applyTheme('system', 'theme');
 ```
@@ -31,7 +31,7 @@ import. Set the colors for light and for dark.
 
 ```css
 @import 'tailwindcss';
-@import 'easyuikit/tailwind.css';
+@import 'easyui/tailwind.css';
 
 :root {
   --color-brand: #0f766e;

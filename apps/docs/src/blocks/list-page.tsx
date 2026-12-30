@@ -21,7 +21,7 @@ import {
     SidebarAccountMenu,
     SortMenu,
     TopBarIconLink,
-} from 'easyuikit';
+} from 'easyui';
 import {
     BellIcon,
     BuildingIcon,

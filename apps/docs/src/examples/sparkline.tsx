@@ -1,4 +1,4 @@
-import { Sparkline, Stat, StatLabel, StatValue } from 'easyuikit';
+import { Sparkline, Stat, StatLabel, StatValue } from 'easyui';
 
 const Demo = () => (
     <div className="flex items-center gap-10">

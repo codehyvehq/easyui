@@ -8,7 +8,7 @@ import {
     ListItemLeading,
     ListItemTitle,
     ListItemTrailing,
-} from 'easyuikit';
+} from 'easyui';
 
 const Demo = () => (
     <ListCard aria-label="Newest members">

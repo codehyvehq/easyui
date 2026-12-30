@@ -1,4 +1,4 @@
-import { Badge, FeatureCard } from 'easyuikit';
+import { Badge, FeatureCard } from 'easyui';
 import { ReceiptTextIcon, ShieldIcon } from 'lucide-react';
 
 const Demo = () => (

@@ -1,4 +1,4 @@
-import { EntityTile, List, ListCard, ListItemContent, ListItemLeading, ListItemTitle, RowWithMenu } from 'easyuikit';
+import { EntityTile, List, ListCard, ListItemContent, ListItemLeading, ListItemTitle, RowWithMenu } from 'easyui';
 import { PencilIcon, TrashIcon } from 'lucide-react';
 
 const Demo = () => (

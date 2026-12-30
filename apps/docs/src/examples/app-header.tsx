@@ -1,4 +1,4 @@
-import { AppHeader, SidebarProvider, TopBarIconLink } from 'easyuikit';
+import { AppHeader, SidebarProvider, TopBarIconLink } from 'easyui';
 import { BellIcon } from 'lucide-react';
 
 const Demo = () => (

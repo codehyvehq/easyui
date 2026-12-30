@@ -196,9 +196,9 @@ importers:
       '@fontsource/hind-siliguri':
         specifier: ^6.0.0
         version: 6.0.0
-      easyuikit:
+      easyui:
         specifier: workspace:*
-        version: link:../../packages/easyuikit
+        version: link:../../packages/easyui
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -258,7 +258,7 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
 
-  packages/easyuikit:
+  packages/easyui:
     dependencies:
       class-variance-authority:
         specifier: ^0.7.1

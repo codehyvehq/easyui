@@ -1,5 +1,5 @@
 {
-  "name": "easyuikit-workspace",
+  "name": "easyui-workspace",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.15.0",
@@ -19,7 +19,7 @@
     "ci:checks": "pnpm format:check && tsc && turbo run lint types:check generate:check test build check:package",
     "generate": "turbo run generate",
     "changeset": "changeset",
-    "version-packages": "changeset version && prettier --write packages/easyuikit"
+    "version-packages": "changeset version && prettier --write packages/easyui"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

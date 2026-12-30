@@ -1,4 +1,4 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'easyuikit';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'easyui';
 
 const Demo = () => (
     <Accordion type="single" collapsible defaultValue="cancel">

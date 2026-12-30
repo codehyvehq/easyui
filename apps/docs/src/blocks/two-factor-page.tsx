@@ -10,7 +10,7 @@ import {
     InputOTPGroup,
     InputOTPSeparator,
     InputOTPSlot,
-} from 'easyuikit';
+} from 'easyui';
 import { ShieldIcon } from 'lucide-react';
 
 const Legal = () => (

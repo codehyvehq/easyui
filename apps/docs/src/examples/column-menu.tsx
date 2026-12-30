@@ -1,4 +1,4 @@
-import { ColumnMenu } from 'easyuikit';
+import { ColumnMenu } from 'easyui';
 import { useState } from 'react';
 
 const Demo = () => {

@@ -1,4 +1,4 @@
-import { followSystemTheme, LinkProvider } from 'easyuikit';
+import { followSystemTheme, LinkProvider } from 'easyui';
 import { type ComponentProps, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, Link, type LoaderFunctionArgs, redirect, RouterProvider } from 'react-router';

@@ -1,4 +1,4 @@
-import { Badge } from 'easyuikit';
+import { Badge } from 'easyui';
 
 const Demo = () => (
     <div className="flex flex-col gap-3">

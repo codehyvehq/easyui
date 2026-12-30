@@ -1,8 +1,8 @@
 ---
 name: releasing
 description:
-  Prepare a release of the easyuikit package or explain how to publish one. Use when asked to
-  release, publish, version or write a changeset.
+  Prepare a release of the easyui package or explain how to publish one. Use when asked to release,
+  publish, version or write a changeset.
 ---
 
 # Releasing

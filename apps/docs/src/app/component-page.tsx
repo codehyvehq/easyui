@@ -1,4 +1,4 @@
-import { Button, cn, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'easyuikit';
+import { Button, cn, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from 'easyui';
 import { ChevronDownIcon, ExternalLinkIcon } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { useLoaderData } from 'react-router';
@@ -129,8 +129,8 @@ function Entry({ entry, about, guide, source }: EntryPage) {
                     <Code
                         code={
                             names.length > 3
-                                ? `import {\n${names.map((name) => `  ${name},\n`).join('')}} from 'easyuikit';`
-                                : `import { ${names.join(', ')} } from 'easyuikit';`
+                                ? `import {\n${names.map((name) => `  ${name},\n`).join('')}} from 'easyui';`
+                                : `import { ${names.join(', ')} } from 'easyui';`
                         }
                     />
                 </section>

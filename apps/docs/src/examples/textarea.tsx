@@ -1,4 +1,4 @@
-import { Textarea } from 'easyuikit';
+import { Textarea } from 'easyui';
 
 const Demo = () => (
     <Textarea

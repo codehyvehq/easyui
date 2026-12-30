@@ -1,4 +1,4 @@
-import { LinkTab, LinkTabs } from 'easyuikit';
+import { LinkTab, LinkTabs } from 'easyui';
 
 const Demo = () => (
     <LinkTabs aria-label="Content">

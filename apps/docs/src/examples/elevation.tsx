@@ -1,4 +1,4 @@
-import { cn } from 'easyuikit';
+import { cn } from 'easyui';
 
 const Demo = () => (
     <div className="-m-6 grid grid-cols-2 gap-8 bg-canvas p-8">

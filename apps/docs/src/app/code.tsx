@@ -1,4 +1,4 @@
-import { cn, CopyButton } from 'easyuikit';
+import { cn, CopyButton } from 'easyui';
 import { highlight, type LanguageName } from 'sugar-high';
 
 const languages: Record<string, LanguageName> = { sh: 'shell', css: 'css', html: 'html' };

@@ -1,4 +1,4 @@
-import { DatePicker, DateRangePicker } from 'easyuikit';
+import { DatePicker, DateRangePicker } from 'easyui';
 
 const Demo = () => (
     <div className="flex flex-wrap gap-3">

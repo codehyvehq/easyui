@@ -1,4 +1,4 @@
-import { ErrorState } from 'easyuikit';
+import { ErrorState } from 'easyui';
 
 const Demo = () => (
     <ErrorState

@@ -1,4 +1,4 @@
-import { NativeSelect, NativeSelectOption } from 'easyuikit';
+import { NativeSelect, NativeSelectOption } from 'easyui';
 
 const Demo = () => (
     <NativeSelect aria-label="Country" defaultValue="se" className="w-56">

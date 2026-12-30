@@ -1,12 +1,4 @@
-import {
-    Command,
-    CommandEmpty,
-    CommandGroup,
-    CommandInput,
-    CommandItem,
-    CommandList,
-    CommandShortcut,
-} from 'easyuikit';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from 'easyui';
 import { PlusIcon, ReceiptTextIcon, SettingsIcon, UserPlusIcon } from 'lucide-react';
 
 const Demo = () => (

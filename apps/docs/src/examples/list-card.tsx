@@ -10,7 +10,7 @@ import {
     ListItemTrailing,
     Pager,
     SearchInput,
-} from 'easyuikit';
+} from 'easyui';
 
 const Demo = () => (
     <ListCard

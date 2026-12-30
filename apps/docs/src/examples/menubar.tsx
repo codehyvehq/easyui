@@ -6,7 +6,7 @@ import {
     MenubarSeparator,
     MenubarShortcut,
     MenubarTrigger,
-} from 'easyuikit';
+} from 'easyui';
 
 const Demo = () => (
     <Menubar defaultValue="edit" className="w-fit">

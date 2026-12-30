@@ -4,7 +4,7 @@
     "allowImportingTsExtensions": true,
     "types": ["node", "vite/client"],
     "paths": {
-      "easyuikit": ["../../packages/easyuikit/src/index.ts"]
+      "easyui": ["../../packages/easyui/src/index.ts"]
     }
   },
   "include": ["src", "tests", "scripts", "*.ts"]

@@ -1,4 +1,4 @@
-import { BrandLogo, SiteFooter } from 'easyuikit';
+import { BrandLogo, SiteFooter } from 'easyui';
 
 const Demo = () => (
     <SiteFooter

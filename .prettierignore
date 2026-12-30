@@ -8,4 +8,4 @@ apps/docs/playwright-report
 .turbo
 .changeset/*.md
 CHANGELOG.md
-skills/easyuikit/references
+skills/easyui/references

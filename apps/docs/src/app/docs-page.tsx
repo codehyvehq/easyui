@@ -1,4 +1,4 @@
-import { AppLink, Button, cn, CopyButton, PageHeader, Tooltip, TooltipContent, TooltipTrigger } from 'easyuikit';
+import { AppLink, Button, cn, CopyButton, PageHeader, Tooltip, TooltipContent, TooltipTrigger } from 'easyui';
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -78,7 +78,7 @@ export function DocsPage({ href, title, description, text, headings, children }:
     const { before, after } = neighborsOf(href);
     return (
         <div className="flex justify-between gap-10">
-            <title>{`${title} · Easy UI Kit`}</title>
+            <title>{`${title} · Easy UI`}</title>
             <meta name="description" content={description} />
             <div className="mx-auto flex w-full max-w-[760px] min-w-0 flex-col gap-8">
                 <PageHeader

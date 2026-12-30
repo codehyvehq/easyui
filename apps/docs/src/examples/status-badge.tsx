@@ -1,4 +1,4 @@
-import { StatusBadge, type BadgeLook } from 'easyuikit';
+import { StatusBadge, type BadgeLook } from 'easyui';
 
 const Demo = () => {
     const looks: Record<'active' | 'trial' | 'past_due' | 'canceled', BadgeLook> = {

@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'easyuikit';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'easyui';
 
 const Demo = () => (
     <div className="grid gap-8">

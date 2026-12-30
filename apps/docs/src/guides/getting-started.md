@@ -1,7 +1,7 @@
 ## Install
 
 ```sh
-pnpm add easyuikit
+pnpm add easyui
 ```
 
 React 19 is a peer dependency. The components need the style sheet once, at the root of the app.
@@ -11,13 +11,13 @@ same tokens: `bg-surface`, `text-ink-2`, `rounded-card`.
 
 ```css
 @import 'tailwindcss';
-@import 'easyuikit/tailwind.css';
+@import 'easyui/tailwind.css';
 ```
 
 **Without Tailwind**, import the compiled file.
 
 ```tsx
-import 'easyuikit/styles.css';
+import 'easyui/styles.css';
 ```
 
 ## Load the fonts
@@ -35,7 +35,7 @@ load them in the page or host them yourself. Without them the system font is use
 ## Use it
 
 ```tsx
-import { Button, PageHeader } from 'easyuikit';
+import { Button, PageHeader } from 'easyui';
 import { PlusIcon } from 'lucide-react';
 
 export function Invoices() {

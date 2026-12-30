@@ -1,13 +1,13 @@
 # Testing
 
-| Test   | Where                                        | Proves                                                    |
-| ------ | -------------------------------------------- | --------------------------------------------------------- |
-| Unit   | `packages/easyuikit/tests`                   | What a component does for the person who uses it          |
-| Router | `packages/easyuikit/tests/adapters.test.tsx` | That each adapter works with the real router              |
-| Server | `packages/easyuikit/tests/ssr.test.tsx`      | That a server and the browser draw the same HTML          |
-| Types  | `packages/easyuikit/tests/types.test.tsx`    | That props are exported, and mistakes do not compile      |
-| Visual | `apps/docs/tests/visual.spec.ts`             | That every example looks as before, light and dark        |
-| Site   | `apps/docs/tests/site.spec.ts`               | That the home page, docs and blocks work, also on a phone |
+| Test   | Where                                     | Proves                                                    |
+| ------ | ----------------------------------------- | --------------------------------------------------------- |
+| Unit   | `packages/easyui/tests`                   | What a component does for the person who uses it          |
+| Router | `packages/easyui/tests/adapters.test.tsx` | That each adapter works with the real router              |
+| Server | `packages/easyui/tests/ssr.test.tsx`      | That a server and the browser draw the same HTML          |
+| Types  | `packages/easyui/tests/types.test.tsx`    | That props are exported, and mistakes do not compile      |
+| Visual | `apps/docs/tests/visual.spec.ts`          | That every example looks as before, light and dark        |
+| Site   | `apps/docs/tests/site.spec.ts`            | That the home page, docs and blocks work, also on a phone |
 
 Find things by role and name, as a person would, and never by class. Test what happens, not how.
 

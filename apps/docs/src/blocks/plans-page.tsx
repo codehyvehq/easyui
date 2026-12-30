@@ -13,7 +13,7 @@ import {
     SettingsMenu,
     SidebarAccountMenu,
     TopBarIconLink,
-} from 'easyuikit';
+} from 'easyui';
 import {
     BellIcon,
     BuildingIcon,

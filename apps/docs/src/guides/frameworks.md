@@ -1,12 +1,12 @@
 Every link of the kit goes through your router once `EasyUIProvider` is around the app. There is one
 for each of these, and all of them export the same three names:
 
-| Framework                          | Import from                 |
-| ---------------------------------- | --------------------------- |
-| Inertia                            | `easyuikit/inertia`         |
-| Next.js, App Router                | `easyuikit/next`            |
-| React Router                       | `easyuikit/react-router`    |
-| TanStack Router and TanStack Start | `easyuikit/tanstack-router` |
+| Framework                          | Import from              |
+| ---------------------------------- | ------------------------ |
+| Inertia                            | `easyui/inertia`         |
+| Next.js, App Router                | `easyui/next`            |
+| React Router                       | `easyui/react-router`    |
+| TanStack Router and TanStack Start | `easyui/tanstack-router` |
 
 - `EasyUIProvider` sets the link. Its `locale`, such as `de-DE`, sets how numbers and dates are
   written; without it they are written in `en-US`.
@@ -19,7 +19,7 @@ Other sites, `mailto:`, `#hash`, downloads and links with a `target` stay plain 
 
 ```tsx
 import { createInertiaApp } from '@inertiajs/react';
-import { EasyUIProvider } from 'easyuikit/inertia';
+import { EasyUIProvider } from 'easyui/inertia';
 
 createInertiaApp({
   withApp: (app) => <EasyUIProvider>{app}</EasyUIProvider>,
@@ -32,9 +32,9 @@ for server rendering too.
 ## Next.js
 
 ```tsx
-import 'easyuikit/styles.css';
+import 'easyui/styles.css';
 import type { ReactNode } from 'react';
-import { EasyUIProvider } from 'easyuikit/next';
+import { EasyUIProvider } from 'easyui/next';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -55,7 +55,7 @@ pages can stay static.
 
 ```tsx
 import { Outlet } from 'react-router';
-import { EasyUIProvider } from 'easyuikit/react-router';
+import { EasyUIProvider } from 'easyui/react-router';
 
 export default function Root() {
   return (
@@ -70,7 +70,7 @@ export default function Root() {
 
 ```tsx
 import { createRootRoute, Outlet } from '@tanstack/react-router';
-import { EasyUIProvider } from 'easyuikit/tanstack-router';
+import { EasyUIProvider } from 'easyui/tanstack-router';
 
 export const Route = createRootRoute({
   component: () => (
@@ -88,7 +88,7 @@ any other router, give its link to `LinkProvider`.
 
 ```tsx
 import type { ReactNode } from 'react';
-import { LinkProvider, LocaleProvider, type LinkComponentProps } from 'easyuikit';
+import { LinkProvider, LocaleProvider, type LinkComponentProps } from 'easyui';
 import { Link } from 'your-router';
 
 const RouterLink = ({ href, ...props }: LinkComponentProps) => <Link to={href} {...props} />;

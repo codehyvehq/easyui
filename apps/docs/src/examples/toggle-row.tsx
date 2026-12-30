@@ -1,4 +1,4 @@
-import { SettingsCard, ToggleRow } from 'easyuikit';
+import { SettingsCard, ToggleRow } from 'easyui';
 
 const Demo = () => (
     <SettingsCard title="Notifications" description="What we email you about.">

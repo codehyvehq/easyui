@@ -1,4 +1,4 @@
-import { CardActions } from 'easyuikit';
+import { CardActions } from 'easyui';
 
 const Demo = () => (
     <div className="flex items-center justify-end gap-2">
