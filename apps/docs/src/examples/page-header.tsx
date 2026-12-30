@@ -1,4 +1,4 @@
-import { Badge, Button, EntityTile, PageHeader } from 'easyuikit';
+import { Badge, Button, EntityTile, PageHeader } from '@codehyve/easyui';
 import { BanIcon, BuildingIcon, PencilIcon, PlusIcon } from 'lucide-react';
 
 const Demo = () => (

@@ -1,4 +1,4 @@
-import { AspectRatio } from 'easyuikit';
+import { AspectRatio } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="w-60">

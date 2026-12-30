@@ -1,4 +1,4 @@
-import { EntityTile, NavRail, SidebarAccountMenu, SidebarProvider, type NavGroup } from 'easyuikit';
+import { EntityTile, NavRail, SidebarAccountMenu, SidebarProvider, type NavGroup } from '@codehyve/easyui';
 import {
     BuildingIcon,
     CreditCardIcon,

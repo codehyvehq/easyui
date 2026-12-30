@@ -1,4 +1,4 @@
-import { ListCard, ListStateView } from 'easyuikit';
+import { ListCard, ListStateView } from '@codehyve/easyui';
 
 const Demo = () => (
     <ListCard aria-label="Members">

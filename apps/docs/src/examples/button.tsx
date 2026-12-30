@@ -1,4 +1,4 @@
-import { Button } from 'easyuikit';
+import { Button } from '@codehyve/easyui';
 import { EllipsisIcon, PlusIcon } from 'lucide-react';
 
 const Demo = () => (

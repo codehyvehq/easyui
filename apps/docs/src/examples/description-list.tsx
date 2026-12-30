@@ -1,4 +1,4 @@
-import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm, Section } from 'easyuikit';
+import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm, Section } from '@codehyve/easyui';
 
 const Demo = () => (
     <Section title="Billing">

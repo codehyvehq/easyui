@@ -1,4 +1,4 @@
-import { PostCard } from 'easyuikit';
+import { PostCard } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="grid gap-6 sm:grid-cols-2">

@@ -1,4 +1,4 @@
-import { ListCard, cn } from 'easyuikit';
+import { ListCard, cn } from '@codehyve/easyui';
 
 const Demo = () => (
     <ListCard aria-label="Type styles">

@@ -1,4 +1,4 @@
-import { EntityTile } from 'easyuikit';
+import { EntityTile } from '@codehyve/easyui';
 import { CreditCardIcon } from 'lucide-react';
 
 const Demo = () => (

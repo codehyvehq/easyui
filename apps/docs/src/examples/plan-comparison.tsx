@@ -1,4 +1,4 @@
-import { PlanComparison } from 'easyuikit';
+import { PlanComparison } from '@codehyve/easyui';
 
 const Demo = () => (
     <PlanComparison

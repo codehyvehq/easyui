@@ -11,7 +11,7 @@ import {
     TabsContent,
     TabsList,
     TabsTrigger,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import {
     AccessibilityIcon,
     ArrowRightIcon,
@@ -33,7 +33,7 @@ import { PreviewFrame } from '../preview-frame.tsx';
 import { SiteEnd } from '../site-end.tsx';
 import { Wall } from './wall.tsx';
 
-const install = 'pnpm add easyuikit';
+const install = 'pnpm add @codehyve/easyui';
 const countOf = (section: string) => catalog.filter((entry) => entry.section.slug === section).length;
 
 const accents = [
@@ -77,7 +77,7 @@ const frameworks = [
     {
         name: 'Inertia',
         code: `import { createInertiaApp } from '@inertiajs/react';
-import { EasyUIProvider } from 'easyuikit/inertia';
+import { EasyUIProvider } from '@codehyve/easyui/inertia';
 
 createInertiaApp({
   withApp: (app) => <EasyUIProvider>{app}</EasyUIProvider>,
@@ -85,8 +85,8 @@ createInertiaApp({
     },
     {
         name: 'Next.js',
-        code: `import 'easyuikit/styles.css';
-import { EasyUIProvider } from 'easyuikit/next';
+        code: `import '@codehyve/easyui/styles.css';
+import { EasyUIProvider } from '@codehyve/easyui/next';
 
 export default function RootLayout({ children }) {
   return (
@@ -101,7 +101,7 @@ export default function RootLayout({ children }) {
     {
         name: 'React Router',
         code: `import { Outlet } from 'react-router';
-import { EasyUIProvider } from 'easyuikit/react-router';
+import { EasyUIProvider } from '@codehyve/easyui/react-router';
 
 export default function Root() {
   return (
@@ -114,7 +114,7 @@ export default function Root() {
     {
         name: 'TanStack',
         code: `import { createRootRoute, Outlet } from '@tanstack/react-router';
-import { EasyUIProvider } from 'easyuikit/tanstack-router';
+import { EasyUIProvider } from '@codehyve/easyui/tanstack-router';
 
 export const Route = createRootRoute({
   component: () => (
@@ -196,7 +196,7 @@ export function HomePage() {
 
     return (
         <>
-            <title>Easy UI Kit: React components for SaaS products</title>
+            <title>Easy UI: React components for SaaS products</title>
             <meta
                 name="description"
                 content="React components, patterns and whole pages for SaaS products, in light and dark."

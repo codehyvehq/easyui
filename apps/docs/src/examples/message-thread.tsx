@@ -1,4 +1,4 @@
-import { MessageThread } from 'easyuikit';
+import { MessageThread } from '@codehyve/easyui';
 
 const Demo = () => (
     <MessageThread

@@ -1,4 +1,4 @@
-import { QueryBoundary, SkeletonText } from 'easyuikit';
+import { QueryBoundary, SkeletonText } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="grid gap-6 sm:grid-cols-2">

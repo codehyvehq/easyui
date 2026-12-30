@@ -1,4 +1,4 @@
-import { NavCommandPalette } from 'easyuikit';
+import { NavCommandPalette } from '@codehyve/easyui';
 import { useState } from 'react';
 import { Outlet, ScrollRestoration, useNavigate } from 'react-router';
 

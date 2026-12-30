@@ -1,4 +1,4 @@
-import { Button, ConfirmDangerDialog } from 'easyuikit';
+import { Button, ConfirmDangerDialog } from '@codehyve/easyui';
 import { useState } from 'react';
 
 const Demo = () => {

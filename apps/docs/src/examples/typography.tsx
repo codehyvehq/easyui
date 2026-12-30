@@ -1,4 +1,4 @@
-import { Heading, Text } from 'easyuikit';
+import { Heading, Text } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="flex flex-col gap-3">

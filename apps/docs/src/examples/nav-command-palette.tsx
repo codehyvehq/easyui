@@ -1,4 +1,4 @@
-import { Button, NavCommandPalette } from 'easyuikit';
+import { Button, NavCommandPalette } from '@codehyve/easyui';
 import { BuildingIcon, CreditCardIcon, ReceiptTextIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';
 

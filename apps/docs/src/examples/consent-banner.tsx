@@ -1,4 +1,4 @@
-import { Button, ConsentBanner } from 'easyuikit';
+import { Button, ConsentBanner } from '@codehyve/easyui';
 import { useState } from 'react';
 
 const Demo = () => {

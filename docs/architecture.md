@@ -1,13 +1,13 @@
 # Architecture
 
 ```text
-packages/easyuikit/src
+packages/easyui/src
   components/ui         One control or element: Button, Dialog, DataTable
   components/patterns   Several of them for one job: AppShell, PlanCards
   components/charts     Charts in plain SVG
   hooks, lib            State, links, themes and class names
   styles                Tokens, motion, base and print
-  adapters              One entry point for each router: easyuikit/inertia, easyuikit/next
+  adapters              One entry point for each router: @codehyve/easyui/inertia, @codehyve/easyui/next
   index.ts              Everything else the package exports
 ```
 

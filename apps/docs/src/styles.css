@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import 'easyuikit/tailwind.css';
+@import '@codehyve/easyui/tailwind.css';
 @import './fonts.css';
 
 /* The bar at the top stays in place, so a heading that is linked to stops below it. */

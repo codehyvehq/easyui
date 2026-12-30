@@ -1,4 +1,4 @@
-# Easy UI Kit
+# Easy UI
 
 React components, tokens and page patterns for the software people work in all day: the admin panel,
 the settings, the billing, the sign-in page and the public site of a SaaS product. In light and
@@ -14,22 +14,22 @@ dark, written in TypeScript.
 ## Use it
 
 ```sh
-pnpm add easyuikit
+pnpm add @codehyve/easyui
 ```
 
 ```css
 /* With Tailwind CSS v4 */
 @import 'tailwindcss';
-@import 'easyuikit/tailwind.css';
+@import '@codehyve/easyui/tailwind.css';
 ```
 
 ```tsx
 // Without Tailwind
-import 'easyuikit/styles.css';
+import '@codehyve/easyui/styles.css';
 ```
 
 ```tsx
-import { Button } from 'easyuikit';
+import { Button } from '@codehyve/easyui';
 
 export const Save = () => <Button>Save changes</Button>;
 ```
@@ -66,18 +66,18 @@ pnpm dev
 
 It is a [Turborepo](https://turborepo.com):
 
-| Folder               | Holds                                                |
-| -------------------- | ---------------------------------------------------- |
-| `packages/easyuikit` | The package                                          |
-| `apps/docs`          | The site: home page, docs and 168 examples with code |
-| `packages/*-config`  | Shared TypeScript, ESLint and Prettier settings      |
-| `skills/easyuikit`   | A skill for coding agents that build with the kit    |
-| `docs`               | How the project works                                |
+| Folder              | Holds                                                |
+| ------------------- | ---------------------------------------------------- |
+| `packages/easyui`   | The package                                          |
+| `apps/docs`         | The site: home page, docs and 168 examples with code |
+| `packages/*-config` | Shared TypeScript, ESLint and Prettier settings      |
+| `skills/easyui`     | A skill for coding agents that build with the kit    |
+| `docs`              | How the project works                                |
 
 ## For coding agents
 
-- **Building with the kit:** the skill in [`skills/easyuikit`](skills/easyuikit/SKILL.md). The docs
-  site also serves `/llms.txt`, `/llms-full.txt` and every entry as Markdown, such as
+- **Building with the kit:** the skill in [`skills/easyui`](skills/easyui/SKILL.md). The docs site
+  also serves `/llms.txt`, `/llms-full.txt` and every entry as Markdown, such as
   `/components/button.md` and `/blocks/sign-in-page.md`.
 - **Working on the kit:** [`AGENTS.md`](AGENTS.md) and the skills in `.agents/skills`.
 

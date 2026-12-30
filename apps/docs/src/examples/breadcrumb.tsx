@@ -5,7 +5,7 @@ import {
     BreadcrumbList,
     BreadcrumbPage,
     BreadcrumbSeparator,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 
 const Demo = () => (
     <Breadcrumb>

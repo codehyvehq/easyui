@@ -1,4 +1,4 @@
-import { AccountMenuLink, EntityTile, SidebarAccountMenu, SidebarProvider, SwitcherSubmenu } from 'easyuikit';
+import { AccountMenuLink, EntityTile, SidebarAccountMenu, SidebarProvider, SwitcherSubmenu } from '@codehyve/easyui';
 import { BuildingIcon, SettingsIcon } from 'lucide-react';
 
 const Demo = () => (

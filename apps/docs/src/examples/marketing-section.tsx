@@ -1,4 +1,4 @@
-import { FeatureCard, MarketingSection } from 'easyuikit';
+import { FeatureCard, MarketingSection } from '@codehyve/easyui';
 import { ReceiptTextIcon, ShieldIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (

@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from 'easyuikit';
+import { ToggleGroup, ToggleGroupItem } from '@codehyve/easyui';
 import { BoldIcon, ItalicIcon, LayoutGridIcon, LinkIcon, ListIcon } from 'lucide-react';
 
 const Demo = () => (

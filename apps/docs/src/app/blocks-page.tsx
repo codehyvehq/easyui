@@ -1,4 +1,4 @@
-import { LinkTab, LinkTabs } from 'easyuikit';
+import { LinkTab, LinkTabs } from '@codehyve/easyui';
 import { Link, useLoaderData } from 'react-router';
 
 import { sections } from '../catalog.ts';
@@ -15,7 +15,7 @@ export function BlocksPage() {
 
     return (
         <>
-            <title>Blocks · Easy UI Kit</title>
+            <title>Blocks · Easy UI</title>
             <meta name="description" content={blocks.about} />
             <main id="content" className="mx-auto w-full max-w-wide flex-1 px-4 pb-24 md:px-6">
                 <header className="mx-auto flex max-w-2xl flex-col items-center gap-4 py-14 text-center md:py-20">

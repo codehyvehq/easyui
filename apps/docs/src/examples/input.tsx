@@ -1,4 +1,4 @@
-import { Input } from 'easyuikit';
+import { Input } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">

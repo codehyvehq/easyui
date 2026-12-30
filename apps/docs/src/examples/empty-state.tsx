@@ -6,7 +6,7 @@ import {
     EmptyStateMedia,
     EmptyStateTitle,
     ListCard,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import { PlusIcon, ReceiptTextIcon } from 'lucide-react';
 
 const Demo = () => (

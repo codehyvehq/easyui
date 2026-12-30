@@ -1,4 +1,4 @@
-import { Prose } from 'easyuikit';
+import { Prose } from '@codehyve/easyui';
 
 const Demo = () => (
     <Prose>

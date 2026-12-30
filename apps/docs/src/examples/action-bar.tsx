@@ -1,4 +1,4 @@
-import { ActionBar, Button } from 'easyuikit';
+import { ActionBar, Button } from '@codehyve/easyui';
 
 const Demo = () => (
     <ActionBar label="Save the page" status="Unsaved changes">

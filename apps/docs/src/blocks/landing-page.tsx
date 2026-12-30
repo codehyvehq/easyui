@@ -21,7 +21,7 @@ import {
     SiteFooter,
     SiteHeader,
     StatDelta,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import { BellIcon, CreditCardIcon, ReceiptTextIcon, ShieldIcon, UsersIcon, WebhookIcon } from 'lucide-react';
 import { useState } from 'react';
 

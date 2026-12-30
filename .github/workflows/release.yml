@@ -51,7 +51,7 @@ jobs:
             echo "::error::There are no changesets, so there is nothing to release."
             exit 1
           fi
-          version=$(node -p "require('./packages/easyuikit/package.json').version")
+          version=$(node -p "require('./packages/easyui/package.json').version")
           branch="release/v$version"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -83,14 +83,14 @@ jobs:
       - run: pnpm ci:checks
       - name: Pack
         id: pack
-        working-directory: packages/easyuikit
+        working-directory: packages/easyui
         run: |
           version=$(node -p "require('./package.json').version")
-          if npm view "easyuikit@$version" version >/dev/null 2>&1; then
-            echo "::error::easyuikit $version is already on npm. Run the task 'version' first."
+          if npm view "@codehyve/easyui@$version" version >/dev/null 2>&1; then
+            echo "::error::@codehyve/easyui $version is already on npm. Run the task 'version' first."
             exit 1
           fi
-          pnpm pack --out "$RUNNER_TEMP/easyuikit.tgz"
+          pnpm pack --out "$RUNNER_TEMP/easyui.tgz"
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Publish
         env:
@@ -99,9 +99,9 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           if [ "$DRY_RUN" = true ]; then
-            npm publish "$RUNNER_TEMP/easyuikit.tgz" --access public --tag "$TAG" --dry-run
+            npm publish "$RUNNER_TEMP/easyui.tgz" --access public --tag "$TAG" --dry-run
           else
-            npm publish "$RUNNER_TEMP/easyuikit.tgz" --access public --tag "$TAG" --provenance
+            npm publish "$RUNNER_TEMP/easyui.tgz" --access public --tag "$TAG" --provenance
           fi
       - name: Create the GitHub release
         if: ${{ !inputs.dry-run }}
@@ -111,4 +111,4 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           prerelease=$([ "$TAG" = next ] && echo --prerelease || true)
-          gh release create "v$VERSION" "$RUNNER_TEMP/easyuikit.tgz" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes $prerelease
+          gh release create "v$VERSION" "$RUNNER_TEMP/easyui.tgz" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes $prerelease

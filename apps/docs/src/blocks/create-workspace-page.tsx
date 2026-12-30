@@ -18,7 +18,7 @@ import {
     RadioGroup,
     RadioGroupCard,
     StepperProgress,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import { UserIcon, UsersIcon } from 'lucide-react';
 
 const Legal = () => (

@@ -6,7 +6,7 @@ import {
     TimelineItem,
     TimelineTime,
     TimelineTitle,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import { ArrowUpIcon, CheckIcon } from 'lucide-react';
 
 const Demo = () => (

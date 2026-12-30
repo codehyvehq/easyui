@@ -10,7 +10,7 @@ import {
     DrawerTrigger,
     RadioGroup,
     RadioGroupCard,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 
 const Demo = () => (
     <Drawer defaultOpen>

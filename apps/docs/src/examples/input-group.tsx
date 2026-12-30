@@ -1,4 +1,4 @@
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from 'easyuikit';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from '@codehyve/easyui';
 import { CopyIcon } from 'lucide-react';
 
 const Demo = () => (

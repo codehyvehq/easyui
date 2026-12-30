@@ -1,4 +1,4 @@
-import { Textarea } from 'easyuikit';
+import { Textarea } from '@codehyve/easyui';
 
 const Demo = () => (
     <Textarea

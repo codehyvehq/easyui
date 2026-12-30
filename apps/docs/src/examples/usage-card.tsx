@@ -1,4 +1,4 @@
-import { Button, UsageCard } from 'easyuikit';
+import { Button, UsageCard } from '@codehyve/easyui';
 import { ArrowUpIcon, FolderIcon, MailIcon, ReceiptTextIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (

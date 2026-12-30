@@ -30,7 +30,7 @@ import {
     UnderlineTabsCount,
     UnderlineTabsList,
     UnderlineTabsTrigger,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import {
     BellIcon,
     BuildingIcon,

@@ -1,4 +1,4 @@
-import { BrandLogo, BrandMark } from 'easyuikit';
+import { BrandLogo, BrandMark } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="flex items-center gap-8">

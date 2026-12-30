@@ -1,4 +1,4 @@
-import { Badge, ConnectorCard, ConnectorMark, StatusDot } from 'easyuikit';
+import { Badge, ConnectorCard, ConnectorMark, StatusDot } from '@codehyve/easyui';
 import { MailIcon, WebhookIcon } from 'lucide-react';
 
 const Demo = () => (

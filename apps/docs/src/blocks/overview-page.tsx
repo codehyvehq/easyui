@@ -26,7 +26,7 @@ import {
     Sparkline,
     StatDelta,
     TopBarIconLink,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import {
     BellIcon,
     BuildingIcon,

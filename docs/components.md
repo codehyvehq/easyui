@@ -1,14 +1,14 @@
 # Writing a component
 
 Look first for one that already does the job, or nearly does:
-`skills/easyuikit/references/components.md` lists them all.
+`skills/easyui/references/components.md` lists them all.
 
 ## The parts
 
-1. `packages/easyuikit/src/components/{ui,patterns,charts}/<name>.tsx`, exported from `index.ts`.
-2. A test of its behavior in `packages/easyuikit/tests`.
+1. `packages/easyui/src/components/{ui,patterns,charts}/<name>.tsx`, exported from `index.ts`.
+2. A test of its behavior in `packages/easyui/tests`.
 3. `apps/docs/src/examples/<name>.tsx`: one example, `export default Demo`, with neutral sample data
-   and imports from `easyuikit` only.
+   and imports from `@codehyve/easyui` only.
 4. `apps/docs/src/guides/<name>.md`: one sentence on what it is, then "You provide", "Do", "Don't".
 5. An entry in `apps/docs/src/catalog.ts`, in its section and group, with the size of the example.
    What `ui` and `charts` hold stands in Components, what `patterns` holds in Patterns.

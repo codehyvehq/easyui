@@ -1,4 +1,4 @@
-import { EntityTile, NotificationList } from 'easyuikit';
+import { EntityTile, NotificationList } from '@codehyve/easyui';
 import { ChartColumnIcon, CreditCardIcon } from 'lucide-react';
 
 const Demo = () => (

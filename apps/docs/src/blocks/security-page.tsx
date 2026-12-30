@@ -20,7 +20,7 @@ import {
     SettingsMenu,
     SidebarAccountMenu,
     TopBarIconLink,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import {
     BellIcon,
     BuildingIcon,

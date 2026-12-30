@@ -2,10 +2,10 @@
  * The design system for an app that has Tailwind CSS v4 itself:
  *
  *   @import 'tailwindcss';
- *   @import 'easyuikit/tailwind.css';
+ *   @import '@codehyve/easyui/tailwind.css';
  *
  * The app then writes `bg-surface` or `text-ink-2` with the same tokens. An app without Tailwind
- * imports the compiled `easyuikit/styles.css` instead.
+ * imports the compiled `@codehyve/easyui/styles.css` instead.
  */
 @import 'tw-animate-css';
 @import './tokens.css';

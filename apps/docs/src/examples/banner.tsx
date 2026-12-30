@@ -1,4 +1,4 @@
-import { Banner, BannerAction, ImpersonationBanner } from 'easyuikit';
+import { Banner, BannerAction, ImpersonationBanner } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="-mx-6 flex flex-col gap-3">

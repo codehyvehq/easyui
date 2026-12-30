@@ -1,4 +1,4 @@
-import { Badge, EntityTile, ListCard, RecordTable } from 'easyuikit';
+import { Badge, EntityTile, ListCard, RecordTable } from '@codehyve/easyui';
 
 const Demo = () => (
     <ListCard aria-label="Workspaces">

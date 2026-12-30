@@ -1,18 +1,20 @@
 ---
-name: easyuikit
+name: easyui
 description:
-  Build product screens with the easyuikit React package. Use when a project imports or wants to use
-  easyuikit, for pages, forms, tables, dialogs, navigation, charts, billing or sign-in screens.
+  Build product screens with the @codehyve/easyui React package. Use when a project imports or wants
+  to use @codehyve/easyui, for pages, forms, tables, dialogs, navigation, charts, billing or sign-in
+  screens.
 ---
 
-# Building with Easy UI Kit
+# Building with Easy UI
 
-1. Check the setup: `easyuikit` in `package.json`, and either `@import 'easyuikit/tailwind.css'`
-   after `@import 'tailwindcss'`, or `import 'easyuikit/styles.css'`. Without Tailwind in the app,
-   only the classes the components use exist, so style your own parts another way.
+1. Check the setup: `@codehyve/easyui` in `package.json`, and either
+   `@import '@codehyve/easyui/tailwind.css'` after `@import 'tailwindcss'`, or
+   `import '@codehyve/easyui/styles.css'`. Without Tailwind in the app, only the classes the
+   components use exist, so style your own parts another way.
 2. Find the component or pattern in [references/components.md](references/components.md). Look there
    before you build something yourself.
-3. Read its props in `node_modules/easyuikit/dist/components/**/<name>.d.ts`. They match the
+3. Read its props in `node_modules/@codehyve/easyui/dist/components/**/<name>.d.ts`. They match the
    installed version. Do not guess a prop.
 4. For a whole page, start from the nearest block in [references/blocks.md](references/blocks.md).
    Blocks are code to copy and change; the package does not export them.
@@ -35,9 +37,10 @@ description:
   the same verb. No "Are you sure?".
 - **Status** is always a word with a color, never a color alone.
 - **Links** use the router of the app through one `EasyUIProvider` at the root, from
-  `easyuikit/inertia`, `easyuikit/next`, `easyuikit/react-router` or `easyuikit/tanstack-router`.
-  The same file has `useCurrentPath` for menus and `useNavigateTo` for code. Another router gives
-  its link to `LinkProvider`. Pass `href`, not `asChild` with a router link.
+  `@codehyve/easyui/inertia`, `@codehyve/easyui/next`, `@codehyve/easyui/react-router` or
+  `@codehyve/easyui/tanstack-router`. The same file has `useCurrentPath` for menus and
+  `useNavigateTo` for code. Another router gives its link to `LinkProvider`. Pass `href`, not
+  `asChild` with a router link.
 - **Server Components** may use the components, but functions such as `onClick` or `cell` come from
   a file with `'use client'`.
 - **Types** of props are exported as `<Component>Props`.
@@ -55,7 +58,7 @@ import {
   FieldLabel,
   Input,
   PageHeader,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 
 export function NewWorkspace({ error }: { error?: string }) {
   return (

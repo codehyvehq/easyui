@@ -1,4 +1,4 @@
-import { ListCard, Pager } from 'easyuikit';
+import { ListCard, Pager } from '@codehyve/easyui';
 import { useState } from 'react';
 
 const Demo = () => {

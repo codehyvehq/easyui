@@ -1,4 +1,4 @@
-import { Meter } from 'easyuikit';
+import { Meter } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="flex max-w-sm flex-col gap-4">

@@ -1,4 +1,4 @@
-import { Button, Label, Popover, PopoverContent, PopoverTrigger, Switch } from 'easyuikit';
+import { Button, Label, Popover, PopoverContent, PopoverTrigger, Switch } from '@codehyve/easyui';
 
 const Demo = () => (
     <Popover defaultOpen>

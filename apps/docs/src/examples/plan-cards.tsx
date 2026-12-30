@@ -1,4 +1,4 @@
-import { Button, PeriodSwitch, PlanCards } from 'easyuikit';
+import { Button, PeriodSwitch, PlanCards } from '@codehyve/easyui';
 import { useState } from 'react';
 
 const Demo = () => {

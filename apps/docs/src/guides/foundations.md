@@ -1,6 +1,6 @@
-Easy UI Kit is a calm, dense set of parts for software that people work in all day: the admin panel,
-the settings, the billing, the sign-in page and the public site of a SaaS product. The work comes
-first. The frame around it stays quiet.
+Easy UI is a calm, dense set of parts for software that people work in all day: the admin panel, the
+settings, the billing, the sign-in page and the public site of a SaaS product. The work comes first.
+The frame around it stays quiet.
 
 Three ideas hold it together:
 

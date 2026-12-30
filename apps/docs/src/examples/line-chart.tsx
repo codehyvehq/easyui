@@ -1,4 +1,4 @@
-import { LineChart } from 'easyuikit';
+import { LineChart } from '@codehyve/easyui';
 
 const Demo = () => (
     <LineChart

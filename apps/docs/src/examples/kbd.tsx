@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from 'easyuikit';
+import { Kbd, KbdGroup } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="flex items-center gap-4 text-body text-ink-2">

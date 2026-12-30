@@ -1,4 +1,4 @@
-import { AppHeader, AppShell, BlankPanel, EntityTile, NavRail, PageHeader, SidebarAccountMenu } from 'easyuikit';
+import { AppHeader, AppShell, BlankPanel, EntityTile, NavRail, PageHeader, SidebarAccountMenu } from '@codehyve/easyui';
 import { BuildingIcon, GaugeIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (

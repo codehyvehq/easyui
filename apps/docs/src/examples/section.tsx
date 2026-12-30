@@ -8,7 +8,7 @@ import {
     ListItemTitle,
     ListItemTrailing,
     Section,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 
 const Demo = () => (
     <Section

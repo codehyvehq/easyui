@@ -9,7 +9,7 @@ import {
     FilterPart,
     ListCard,
     SearchInput,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import { useState } from 'react';
 
 const Demo = () => {

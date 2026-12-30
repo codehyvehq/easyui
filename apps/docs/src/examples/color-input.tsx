@@ -1,4 +1,4 @@
-import { ColorInput } from 'easyuikit';
+import { ColorInput } from '@codehyve/easyui';
 import { useState } from 'react';
 
 const Demo = () => {

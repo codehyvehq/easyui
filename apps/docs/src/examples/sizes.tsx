@@ -1,4 +1,4 @@
-import { Button, EntityTile, ListCard, cn } from 'easyuikit';
+import { Button, EntityTile, ListCard, cn } from '@codehyve/easyui';
 
 const Demo = () => (
     <ListCard aria-label="Heights">

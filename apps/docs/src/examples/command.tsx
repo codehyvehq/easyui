@@ -6,7 +6,7 @@ import {
     CommandItem,
     CommandList,
     CommandShortcut,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 import { PlusIcon, ReceiptTextIcon, SettingsIcon, UserPlusIcon } from 'lucide-react';
 
 const Demo = () => (

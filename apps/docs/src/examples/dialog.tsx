@@ -9,7 +9,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from 'easyuikit';
+} from '@codehyve/easyui';
 
 const Demo = () => (
     <Dialog defaultOpen>

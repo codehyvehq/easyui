@@ -1,4 +1,4 @@
-import { InviteMembers } from 'easyuikit';
+import { InviteMembers } from '@codehyve/easyui';
 
 const Demo = () => (
     <div className="max-w-md">
