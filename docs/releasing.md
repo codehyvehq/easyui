@@ -13,21 +13,10 @@ The first version, 0.1.0, is ready in `package.json`: start at step 2.
 
 ## Set up once
 
-1. Add the address of the repository to `packages/easyui/package.json`. npm checks it against the
-   workflow, and refuses to publish without it.
-
-   ```json
-   "repository": {
-     "type": "git",
-     "url": "git+https://github.com/<owner>/<name>.git",
-     "directory": "packages/easyui"
-   }
-   ```
-
-2. On GitHub, create the environment `npm` under **Settings > Environments**. Add reviewers to have
+1. On GitHub, create the environment `npm` under **Settings > Environments**. Add reviewers to have
    each release approved.
-3. For the first version, add an npm access token to that environment as the secret `NPM_TOKEN`.
-4. After the first version, add this repository and `release.yml` as a **trusted publisher** in the
+2. For the first version, add an npm access token to that environment as the secret `NPM_TOKEN`.
+3. After the first version, add this repository and `release.yml` as a **trusted publisher** in the
    settings of the package on npm, and delete the token.
-5. Allow GitHub Actions to create pull requests under **Settings > Actions > General**.
-6. Turn on **private vulnerability reporting** under **Settings > Security**.
+4. Allow GitHub Actions to create pull requests under **Settings > Actions > General**.
+5. Turn on **private vulnerability reporting** under **Settings > Security**.

@@ -14,6 +14,13 @@
     "react-router",
     "tanstack-router"
   ],
+  "homepage": "https://github.com/codehyvehq/easyui#readme",
+  "bugs": "https://github.com/codehyvehq/easyui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codehyvehq/easyui.git",
+    "directory": "packages/easyui"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": [
