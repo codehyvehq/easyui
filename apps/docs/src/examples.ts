@@ -24,3 +24,20 @@ export const loadSource = (slug: string) => pick(sources, fileOf(findEntry(slug)
 
 /** A guide in Markdown. */
 export const loadGuide = (slug: string) => pick(guides, `./guides/${slug}.md`);
+
+export interface EntryPage {
+    entry: CatalogEntry;
+    /** What it is, in a paragraph. */
+    about: string;
+    /** The rest of its guide, in Markdown. */
+    guide: string;
+    source: string;
+}
+
+/** What the page of an entry shows. */
+export async function loadPage(entry: CatalogEntry): Promise<EntryPage> {
+    const [text, source] = await Promise.all([loadGuide(entry.slug), loadSource(entry.slug)]);
+    // A guide opens with the name and one paragraph, which the heading of the page shows.
+    const [, about = '', guide = ''] = /^# .+\n+([\s\S]+?)(?:\n\n([\s\S]*))?$/.exec(text.trimEnd()) ?? [];
+    return { entry, about: about.replaceAll('`', '').replaceAll('\n', ' '), guide, source: source.trimEnd() };
+}

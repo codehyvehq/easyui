@@ -1,17 +1,24 @@
-import { PageHeader } from 'easyuikit';
+import { useMemo } from 'react';
+import { useLoaderData } from 'react-router';
 
-import { loadGuide } from '../examples.ts';
+import type { guides } from '../guides.ts';
+import { DocsPage } from './docs-page.tsx';
+import { headingsOf } from './headings.ts';
 import { Markdown } from './markdown.tsx';
-import { useLoaded } from './use-loaded.ts';
 
-export function GuidePage({ slug, title, description }: { slug: string; title: string; description: string }) {
-    const guide = useLoaded(slug, loadGuide);
+export function GuidePage({ guide }: { guide: (typeof guides)[number] }) {
+    const text = useLoaderData<string>();
+    const headings = useMemo(() => headingsOf(text), [text]);
 
     return (
-        <>
-            <title>{`${title} · Easy UI Kit`}</title>
-            <PageHeader title={title} description={description} />
-            {guide && <Markdown>{guide}</Markdown>}
-        </>
+        <DocsPage
+            href={guide.href}
+            title={guide.name}
+            description={guide.about}
+            text={`# ${guide.name}\n\n${text}`}
+            headings={headings}
+        >
+            <Markdown>{text}</Markdown>
+        </DocsPage>
     );
 }

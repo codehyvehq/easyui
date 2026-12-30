@@ -1,3 +1,31 @@
 @import 'tailwindcss';
 @import 'easyuikit/tailwind.css';
 @import './fonts.css';
+
+/* The bar at the top stays in place, so a heading that is linked to stops below it. */
+html:has([data-top-bar]) {
+    scroll-behavior: auto;
+    scroll-padding-top: 5rem;
+    background-color: var(--color-canvas);
+}
+
+/* Colors of code. */
+:root {
+    --sh-class: var(--color-info-ink);
+    --sh-entity: var(--color-info-ink);
+    --sh-identifier: var(--color-ink);
+    --sh-sign: var(--color-ink-3);
+    --sh-property: var(--color-ink-2);
+    --sh-keyword: var(--color-brand-deep);
+    --sh-string: var(--color-success-ink);
+    --sh-jsxliterals: var(--color-ink);
+    --sh-comment: var(--color-ink-3);
+    --sh-break: transparent;
+    --sh-space: transparent;
+}
+
+/* On the home page an accent also colors the main buttons. */
+[data-tinted][data-accent] {
+    --color-action: var(--color-brand);
+    --color-action-hover: var(--color-brand-deep);
+}

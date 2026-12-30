@@ -34,8 +34,8 @@ import { Button } from 'easyuikit';
 export const Save = () => <Button>Save changes</Button>;
 ```
 
-Fonts, themes and your framework are in the
-[getting started guide](apps/docs/src/guides/getting-started.md).
+The guides say more: [getting started](apps/docs/src/guides/getting-started.md),
+[frameworks](apps/docs/src/guides/frameworks.md) and [theming](apps/docs/src/guides/theming.md).
 
 ## How it is organized
 
@@ -69,7 +69,7 @@ It is a [Turborepo](https://turborepo.com):
 | Folder               | Holds                                                |
 | -------------------- | ---------------------------------------------------- |
 | `packages/easyuikit` | The package                                          |
-| `apps/docs`          | The docs site: 168 examples with code, props and use |
+| `apps/docs`          | The site: home page, docs and 168 examples with code |
 | `packages/*-config`  | Shared TypeScript, ESLint and Prettier settings      |
 | `skills/easyuikit`   | A skill for coding agents that build with the kit    |
 | `docs`               | How the project works                                |

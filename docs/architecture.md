@@ -18,6 +18,18 @@ The docs site has the same levels: Foundations, Components (`ui` and `charts`) a
 then Blocks, whole pages made of them. A block is code to copy, so it lives in
 `apps/docs/src/blocks` and the package never exports it.
 
+```text
+apps/docs/src
+  app                   The site itself: home page, top bar, docs pages, block viewer
+  examples, blocks      What the frames show
+  guides                The text of each page
+  catalog.ts, guides.ts What there is, in which order; the menus, search and llms.txt follow them
+  preview.tsx           One example alone, for the frames and the visual tests
+```
+
+The cards of the overview pages show the pictures of the visual tests, so they need none of their
+own. Frames load two at a time, when they come near the screen.
+
 ## Decisions
 
 - **Radix for behavior, Tailwind for looks.** Focus, keys and ARIA come from Radix where it has the
