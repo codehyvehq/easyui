@@ -1,8 +1,9 @@
 'use client';
 
 import { useCallback } from 'react';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+// With `.js`, because Next.js has no `exports` and Node loads a file only by its full name.
+import Link from 'next/link.js';
+import { usePathname, useRouter } from 'next/navigation.js';
 
 import type { LinkComponentProps } from '../lib/link.js';
 import { AdapterProvider, open } from './provider.js';

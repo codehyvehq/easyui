@@ -111,3 +111,11 @@ the server can be in another month than the reader.
 The types come with the package. The props of each component are exported under its name:
 `ButtonProps`, `DialogContentProps`. `DataTable` takes the type of a row from `data`, and its
 columns are `DataTableColumn<Invoice>`.
+
+Every strict check passes, and `moduleResolution` can be `bundler`, `nodenext`, `node16` or
+`node10`. Go to definition opens the source, which is in the package.
+
+## ES modules
+
+The package is standard ES modules in ES2022, one for each part, so a bundler leaves out what you do
+not use. Node loads it as it is, and `require('easyui')` works in Node 22.12 and later.

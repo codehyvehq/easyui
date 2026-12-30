@@ -5,6 +5,8 @@
     "outDir": "dist",
     "noEmit": false,
     "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
     "types": []
   },
   "include": ["src"]

@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 /** The lint rules of every package and app here. */
 export default tseslint.config(
-    { ignores: ['**/dist', '**/coverage', '**/generated', '**/test-results', '**/playwright-report'] },
+    { ignores: ['**/dist', '**/coverage', '**/.consumer', '**/generated', '**/test-results', '**/playwright-report'] },
     js.configs.recommended,
     tseslint.configs.strict,
     tseslint.configs.stylistic,

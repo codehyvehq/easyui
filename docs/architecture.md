@@ -38,7 +38,7 @@ own. Frames load two at a time, when they come near the screen.
   changes the values, never the classes.
 - **`tsc` builds the package.** One module for each source file keeps `'use client'` where it
   belongs and lets an app drop what it does not import. Imports are written with `.js`, as they are
-  run.
+  run. `src` is published too, so that an editor and a debugger open the real source.
 - **Two style sheets.** `tailwind.css` lets an app with Tailwind share the tokens. `styles.css` is
   compiled for apps without it.
 - **No router and no fonts inside.** Links are drawn with `AppLink`, never `<a>`, and an adapter

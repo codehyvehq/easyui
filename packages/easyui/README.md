@@ -40,4 +40,12 @@ import { EasyUIProvider } from 'easyui/inertia';
 createInertiaApp({ withApp: (app) => <EasyUIProvider>{app}</EasyUIProvider> });
 ```
 
-React 19 is needed. The package is ESM only.
+React 19 is needed.
+
+## TypeScript and ES modules
+
+- Written in TypeScript. The types come with the package, in strict mode, and an editor opens the
+  source of what you import.
+- Standard ES modules in ES2022, one for each part, so a bundler leaves out what you do not use.
+- Works with `moduleResolution` set to `bundler`, `nodenext`, `node16` or `node10`.
+- `require('easyui')` works too, in Node 22.12 and later.

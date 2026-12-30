@@ -21,8 +21,11 @@
   ],
   "files": [
     "dist",
+    "src",
     "README.md"
   ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
@@ -59,12 +62,31 @@
     },
     "./package.json": "./package.json"
   },
+  "typesVersions": {
+    "*": {
+      "inertia": [
+        "./dist/adapters/inertia.d.ts"
+      ],
+      "next": [
+        "./dist/adapters/next.d.ts"
+      ],
+      "react-router": [
+        "./dist/adapters/react-router.d.ts"
+      ],
+      "tanstack-router": [
+        "./dist/adapters/tanstack-router.d.ts"
+      ],
+      "*.css": [
+        "./dist/styles/css.d.ts"
+      ]
+    }
+  },
   "scripts": {
     "build": "node scripts/build.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "types:check": "tsc",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tailwind.css tokens.css",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tailwind.css tokens.css && vitest run --config vitest.package.config.ts",
     "lint": "eslint . --max-warnings 0"
   },
   "peerDependencies": {
