@@ -1,0 +1,42 @@
+{
+  "name": "docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-llms.ts",
+    "preview": "vite preview",
+    "test:visual": "playwright test",
+    "types:check": "tsc",
+    "lint": "eslint . --max-warnings 0",
+    "test:visual:update": "playwright test --update-snapshots",
+    "generate": "node scripts/generate.ts",
+    "generate:check": "node scripts/generate.ts --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/hind-siliguri": "^6.0.0",
+    "easyuikit": "workspace:*",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router": "^8.5.5",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

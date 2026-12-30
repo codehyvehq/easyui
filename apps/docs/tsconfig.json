@@ -1,0 +1,11 @@
+{
+  "extends": "@repo/typescript-config/react.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "easyuikit": ["../../packages/easyuikit/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests", "scripts", "*.ts"]
+}
