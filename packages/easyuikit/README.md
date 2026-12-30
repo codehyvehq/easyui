@@ -1,26 +1,26 @@
-# easyui
+# easyuikit
 
 React components, tokens and page patterns for SaaS products, in light and dark.
 
 ```sh
-pnpm add easyui
+pnpm add easyuikit
 ```
 
 With Tailwind CSS v4:
 
 ```css
 @import 'tailwindcss';
-@import 'easyui/tailwind.css';
+@import 'easyuikit/tailwind.css';
 ```
 
 Without it:
 
 ```tsx
-import 'easyui/styles.css';
+import 'easyuikit/styles.css';
 ```
 
 ```tsx
-import { Button } from 'easyui';
+import { Button } from 'easyuikit';
 
 export const Save = () => <Button>Save changes</Button>;
 ```
@@ -31,11 +31,12 @@ export const Save = () => <Button>Save changes</Button>;
 ## Your framework
 
 Put `EasyUIProvider` around the app and every link goes through its router. It comes from
-`easyui/inertia`, `easyui/next`, `easyui/react-router` or `easyui/tanstack-router`, together with
-`useCurrentPath` and `useNavigateTo`. For another router, give its link to `LinkProvider`.
+`easyuikit/inertia`, `easyuikit/next`, `easyuikit/react-router` or `easyuikit/tanstack-router`,
+together with `useCurrentPath` and `useNavigateTo`. For another router, give its link to
+`LinkProvider`.
 
 ```tsx
-import { EasyUIProvider } from 'easyui/inertia';
+import { EasyUIProvider } from 'easyuikit/inertia';
 
 createInertiaApp({ withApp: (app) => <EasyUIProvider>{app}</EasyUIProvider> });
 ```
@@ -48,4 +49,4 @@ React 19 is needed.
   source of what you import.
 - Standard ES modules in ES2022, one for each part, so a bundler leaves out what you do not use.
 - Works with `moduleResolution` set to `bundler`, `nodenext`, `node16` or `node10`.
-- `require('easyui')` works too, in Node 22.12 and later.
+- `require('easyuikit')` works too, in Node 22.12 and later.

@@ -20,7 +20,7 @@ import {
     StatDescription,
     StatLabel,
     StatValue,
-} from 'easyui';
+} from 'easyuikit';
 import { ReceiptTextIcon, UsersIcon } from 'lucide-react';
 
 const Legal = () => (

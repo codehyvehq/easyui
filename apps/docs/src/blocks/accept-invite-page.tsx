@@ -1,4 +1,4 @@
-import { AppLink, AuthHeading, AuthLayout, AuthLink, BrandLogo, Button, EntityTile } from 'easyui';
+import { AppLink, AuthHeading, AuthLayout, AuthLink, BrandLogo, Button, EntityTile } from 'easyuikit';
 
 const Legal = () => (
     <>

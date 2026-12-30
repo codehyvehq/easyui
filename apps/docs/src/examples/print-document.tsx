@@ -1,4 +1,4 @@
-import { PrintDocument } from 'easyui';
+import { PrintDocument } from 'easyuikit';
 
 const Demo = () => (
     <PrintDocument

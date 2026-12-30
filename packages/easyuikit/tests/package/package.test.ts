@@ -8,13 +8,19 @@ import { dirname, join, resolve } from 'node:path';
 import ts from 'typescript';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 
-const entries = ['easyui', 'easyui/inertia', 'easyui/next', 'easyui/react-router', 'easyui/tanstack-router'];
+const entries = [
+    'easyuikit',
+    'easyuikit/inertia',
+    'easyuikit/next',
+    'easyuikit/react-router',
+    'easyuikit/tanstack-router',
+];
 const app = resolve('.consumer');
-const installed = join(app, 'node_modules/easyui');
+const installed = join(app, 'node_modules/easyuikit');
 
 const code = `
-import 'easyui/styles.css';
-import { Button, cn, DataTable, type ButtonProps, type DataTableColumn } from 'easyui';
+import 'easyuikit/styles.css';
+import { Button, cn, DataTable, type ButtonProps, type DataTableColumn } from 'easyuikit';
 ${entries
     .slice(1)
     .map((entry, index) => `import { EasyUIProvider as Provider${index} } from '${entry}';`)
@@ -37,8 +43,8 @@ export const Wrong = () => <Button variant="nothing" />;
 beforeAll(() => {
     rmSync(app, { recursive: true, force: true });
     mkdirSync(installed, { recursive: true });
-    execFileSync('pnpm', ['pack', '--out', join(app, 'easyui.tgz')], { stdio: 'pipe' });
-    execFileSync('tar', ['-xzf', join(app, 'easyui.tgz'), '-C', installed, '--strip-components', '1']);
+    execFileSync('pnpm', ['pack', '--out', join(app, 'easyuikit.tgz')], { stdio: 'pipe' });
+    execFileSync('tar', ['-xzf', join(app, 'easyuikit.tgz'), '-C', installed, '--strip-components', '1']);
     writeFileSync(join(app, 'package.json'), '{ "private": true, "type": "module" }');
     writeFileSync(join(app, 'app.tsx'), code);
 });
@@ -105,8 +111,8 @@ describe('Node', () => {
         const script = `
             import { createElement as h } from 'react';
             import { renderToString } from 'react-dom/server';
-            import { AppLink } from 'easyui';
-            import { EasyUIProvider } from 'easyui/next';
+            import { AppLink } from 'easyuikit';
+            import { EasyUIProvider } from 'easyuikit/next';
             console.log(renderToString(h(EasyUIProvider, null, h(AppLink, { href: '/a' }, 'A'))));`;
         expect(run('module', script)).toContain('href="/a"');
     });

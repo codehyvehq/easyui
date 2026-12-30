@@ -1,4 +1,4 @@
-import { Button, FilterBar } from 'easyui';
+import { Button, FilterBar } from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

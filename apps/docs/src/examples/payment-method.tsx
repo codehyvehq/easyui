@@ -1,4 +1,4 @@
-import { Button, ListCard, PaymentMethod, RowActionsMenu } from 'easyui';
+import { Button, ListCard, PaymentMethod, RowActionsMenu } from 'easyuikit';
 
 const Demo = () => (
     <ListCard aria-label="Ways to pay" className="max-w-xl">

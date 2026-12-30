@@ -38,7 +38,7 @@ const pages = catalog.map(({ slug, section, href }) => {
     };
 });
 
-const intro = '# Easy UI\n\n> React components, tokens and page patterns for SaaS products, in light and dark.';
+const intro = '# Easy UI Kit\n\n> React components, tokens and page patterns for SaaS products, in light and dark.';
 const texts = guides.map(({ slug, name }) => ({ slug, text: `# ${name}\n\n${read(`../src/guides/${slug}.md`)}` }));
 const index = sections.flatMap((section) => [
     `## ${section.name}\n\n${section.about}`,

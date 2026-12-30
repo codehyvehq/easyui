@@ -23,7 +23,7 @@ import {
     SidebarAccountMenu,
     ToggleRow,
     TopBarIconLink,
-} from 'easyui';
+} from 'easyuikit';
 import {
     BellIcon,
     BuildingIcon,

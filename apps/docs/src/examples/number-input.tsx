@@ -1,4 +1,4 @@
-import { NumberInput } from 'easyui';
+import { NumberInput } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex flex-wrap gap-3">

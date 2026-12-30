@@ -1,4 +1,4 @@
-import { SegmentedControl, SegmentedControlItem } from 'easyui';
+import { SegmentedControl, SegmentedControlItem } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex flex-wrap gap-6">

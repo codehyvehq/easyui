@@ -1,4 +1,4 @@
-import { applyTheme, isDark, parseTheme, type Theme } from 'easyui';
+import { applyTheme, isDark, parseTheme, type Theme } from 'easyuikit';
 import { useSyncExternalStore } from 'react';
 
 const KEY = 'theme';

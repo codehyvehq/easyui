@@ -8,7 +8,7 @@ import {
     EntityTile,
     SideDrawer,
     SideDrawerSection,
-} from 'easyui';
+} from 'easyuikit';
 import { DownloadIcon, ReceiptTextIcon } from 'lucide-react';
 import { useState } from 'react';
 

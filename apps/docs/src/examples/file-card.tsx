@@ -1,4 +1,4 @@
-import { FileCard, RowActionsMenu } from 'easyui';
+import { FileCard, RowActionsMenu } from 'easyuikit';
 import { FileTextIcon, FolderIcon, ImageIcon } from 'lucide-react';
 
 const Demo = () => {

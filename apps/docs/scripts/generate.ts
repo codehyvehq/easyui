@@ -3,7 +3,7 @@
  *
  * - `src/generated/api.json`: the props of every component, from the types and comments of the package
  * - `src/generated/summaries.json`: what each entry is, in a sentence, for the overviews
- * - `skills/easyui/references/*.md`: the lists of components and of blocks for coding agents
+ * - `skills/easyuikit/references/*.md`: the lists of components and of blocks for coding agents
  *
  * `--check` changes nothing and fails when one of them is out of date. Both fail
  * when something stands in the wrong section.
@@ -16,7 +16,7 @@ import ts from 'typescript';
 import { catalog, type CatalogEntry, sections } from '../src/catalog.ts';
 import { listOf, summaryOf } from './catalog-text.ts';
 
-const source = fileURLToPath(new URL('../../../packages/easyui/src/', import.meta.url));
+const source = fileURLToPath(new URL('../../../packages/easyuikit/src/', import.meta.url));
 
 const program = ts.createProgram([`${source}index.ts`], {
     target: ts.ScriptTarget.ES2022,
@@ -103,8 +103,8 @@ const code = 'The code of a block is on the docs site, at `/blocks/<name>.md`, a
 const outputs = {
     '../src/generated/api.json': `${JSON.stringify(api, null, 2)}\n`,
     '../src/generated/summaries.json': `${JSON.stringify(Object.fromEntries(catalog.map(({ slug }) => [slug, summaryOf(slug)])), null, 2)}\n`,
-    '../../../skills/easyui/references/components.md': `${['# Components and patterns', note, ...listsOf('components', 'patterns')].join('\n\n')}\n`,
-    '../../../skills/easyui/references/blocks.md': `${['# Blocks', `${note} ${code}`, ...listsOf('blocks')].join('\n\n')}\n`,
+    '../../../skills/easyuikit/references/components.md': `${['# Components and patterns', note, ...listsOf('components', 'patterns')].join('\n\n')}\n`,
+    '../../../skills/easyuikit/references/blocks.md': `${['# Blocks', `${note} ${code}`, ...listsOf('blocks')].join('\n\n')}\n`,
 };
 
 for (const [path, text] of Object.entries(outputs)) {

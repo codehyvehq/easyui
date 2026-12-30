@@ -1,4 +1,4 @@
-import { Combobox } from 'easyui';
+import { Combobox } from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

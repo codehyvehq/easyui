@@ -1,4 +1,4 @@
-import { Button, Toast, Toaster, toast } from 'easyui';
+import { Button, Toast, Toaster, toast } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex flex-col items-start gap-3">

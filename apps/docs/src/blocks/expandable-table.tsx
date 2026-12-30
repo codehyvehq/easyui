@@ -13,7 +13,7 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from 'easyui';
+} from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

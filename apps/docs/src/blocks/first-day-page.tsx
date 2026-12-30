@@ -14,7 +14,7 @@ import {
     Section,
     SidebarAccountMenu,
     TopBarIconLink,
-} from 'easyui';
+} from 'easyuikit';
 import {
     BellIcon,
     BuildingIcon,

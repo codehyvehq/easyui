@@ -1,4 +1,4 @@
-import { TagInput } from 'easyui';
+import { TagInput } from 'easyuikit';
 
 const Demo = () => (
     <TagInput

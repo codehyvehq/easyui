@@ -1,4 +1,4 @@
-import { SkeletonRow, SkeletonText } from 'easyui';
+import { SkeletonRow, SkeletonText } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex flex-col gap-4">

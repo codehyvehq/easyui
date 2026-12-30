@@ -33,7 +33,7 @@
     },
     "docs#generate:check": {
       "dependsOn": ["^types:check"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/skills/easyui/**"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/skills/easyuikit/**"]
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Button, CtaBand } from 'easyui';
+import { Button, CtaBand } from 'easyuikit';
 
 const Demo = () => (
     <CtaBand

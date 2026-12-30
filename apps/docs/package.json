@@ -17,7 +17,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource/hind-siliguri": "^6.0.0",
-    "easyui": "workspace:*",
+    "easyuikit": "workspace:*",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

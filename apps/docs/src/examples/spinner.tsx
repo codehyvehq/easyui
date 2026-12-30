@@ -1,4 +1,4 @@
-import { Spinner } from 'easyui';
+import { Spinner } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex items-center gap-3 text-body text-ink-2">

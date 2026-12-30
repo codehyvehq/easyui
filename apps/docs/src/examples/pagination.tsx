@@ -7,7 +7,7 @@ import {
     PaginationNext,
     PaginationPrevious,
     getPaginationRange,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <Pagination className="justify-start">

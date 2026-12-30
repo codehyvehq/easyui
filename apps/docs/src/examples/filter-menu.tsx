@@ -1,4 +1,4 @@
-import { Combobox, FilterMenu, FilterPart, SearchInput } from 'easyui';
+import { Combobox, FilterMenu, FilterPart, SearchInput } from 'easyuikit';
 
 const Demo = () => (
     <div className="@container">

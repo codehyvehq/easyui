@@ -1,4 +1,4 @@
-import { KeyFigure, KeyFigures, StatDelta } from 'easyui';
+import { KeyFigure, KeyFigures, StatDelta } from 'easyuikit';
 
 const Demo = () => (
     <KeyFigures>

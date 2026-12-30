@@ -14,7 +14,7 @@ import {
     SidebarMenuSubButton,
     SidebarMenuSubItem,
     SidebarProvider,
-} from 'easyui';
+} from 'easyuikit';
 import { InboxIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (

@@ -1,4 +1,4 @@
-import { Button, QuestionDialog } from 'easyui';
+import { Button, QuestionDialog } from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

@@ -1,4 +1,4 @@
-import { Slider } from 'easyui';
+import { Slider } from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

@@ -1,4 +1,4 @@
-import { Button, OnboardingChecklist } from 'easyui';
+import { Button, OnboardingChecklist } from 'easyuikit';
 import { LinkIcon, UserPlusIcon } from 'lucide-react';
 
 const Demo = () => (

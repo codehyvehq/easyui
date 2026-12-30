@@ -1,4 +1,4 @@
-import { ScrollArea } from 'easyui';
+import { ScrollArea } from 'easyuikit';
 
 const Demo = () => (
     <ScrollArea className="h-32 w-64 rounded-card border border-line">

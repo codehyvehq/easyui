@@ -18,7 +18,7 @@ import {
     SheetTrigger,
     SidebarProvider,
     THEMES,
-} from 'easyui';
+} from 'easyuikit';
 import { CommandIcon, MenuIcon, MonitorIcon, MoonIcon, SearchIcon, SunIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useLocation } from 'react-router';
@@ -76,7 +76,7 @@ function PhoneMenu() {
             </SheetTrigger>
             <SheetContent side="left" className="lg:hidden">
                 <SheetHeader>
-                    <SheetTitle>Easy UI</SheetTitle>
+                    <SheetTitle>Easy UI Kit</SheetTitle>
                 </SheetHeader>
                 <SheetBody className="px-2">
                     <SidebarProvider className="min-h-0 flex-col">
@@ -108,8 +108,8 @@ export function TopBar({ onSearch }: { onSearch: () => void }) {
             <div className="mx-auto flex h-14 max-w-wide items-center gap-2 px-4 md:px-6">
                 <PhoneMenu />
                 <AppLink href="/" className="mr-4 flex items-center gap-2 rounded-control font-medium text-ink">
-                    <BrandMark name="Easy UI" decorative className="size-6" />
-                    Easy UI
+                    <BrandMark name="Easy UI Kit" decorative className="size-6" />
+                    Easy UI Kit
                 </AppLink>
                 <nav aria-label="Main" className="hidden lg:block">
                     <ul className="flex items-center gap-1">

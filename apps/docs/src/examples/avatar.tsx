@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarGroup, getInitials } from 'easyui';
+import { Avatar, AvatarFallback, AvatarGroup, getInitials } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex items-center gap-4">

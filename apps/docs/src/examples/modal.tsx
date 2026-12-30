@@ -14,7 +14,7 @@ import {
     ModalTrigger,
     TagInput,
     Textarea,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <Modal defaultOpen>

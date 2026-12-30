@@ -1,4 +1,4 @@
-import { StatTile } from 'easyui';
+import { StatTile } from 'easyuikit';
 
 const Demo = () => (
     <div className="grid gap-4 sm:grid-cols-3">

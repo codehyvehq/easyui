@@ -16,7 +16,7 @@ import {
     SelectTrigger,
     SelectValue,
     TimeInput,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => {
     const name = (label: string, control: React.ReactNode) => (

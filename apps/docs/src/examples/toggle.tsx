@@ -1,4 +1,4 @@
-import { Toggle } from 'easyui';
+import { Toggle } from 'easyuikit';
 import { BoldIcon, ItalicIcon, PinIcon } from 'lucide-react';
 
 const Demo = () => (

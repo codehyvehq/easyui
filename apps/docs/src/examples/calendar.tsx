@@ -1,4 +1,4 @@
-import { Calendar, type DateRange } from 'easyui';
+import { Calendar, type DateRange } from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

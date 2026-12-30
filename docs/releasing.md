@@ -13,14 +13,14 @@ The first version, 0.1.0, is ready in `package.json`: start at step 2.
 
 ## Set up once
 
-1. Add the address of the repository to `packages/easyui/package.json`. npm checks it against the
+1. Add the address of the repository to `packages/easyuikit/package.json`. npm checks it against the
    workflow, and refuses to publish without it.
 
    ```json
    "repository": {
      "type": "git",
      "url": "git+https://github.com/<owner>/<name>.git",
-     "directory": "packages/easyui"
+     "directory": "packages/easyuikit"
    }
    ```
 

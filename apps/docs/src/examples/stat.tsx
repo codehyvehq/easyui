@@ -1,4 +1,4 @@
-import { Stat, StatDelta, StatDescription, StatLabel, StatValue } from 'easyui';
+import { Stat, StatDelta, StatDescription, StatLabel, StatValue } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex gap-12">

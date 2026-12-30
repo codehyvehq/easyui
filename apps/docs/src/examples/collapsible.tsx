@@ -1,4 +1,4 @@
-import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from 'easyui';
+import { Button, Collapsible, CollapsibleContent, CollapsibleTrigger } from 'easyuikit';
 import { ChevronDownIcon } from 'lucide-react';
 
 const Demo = () => (

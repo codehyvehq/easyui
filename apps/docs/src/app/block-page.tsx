@@ -1,4 +1,4 @@
-import { AppLink, Button, PageHeader } from 'easyui';
+import { AppLink, Button, PageHeader } from 'easyuikit';
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react';
 import { useLoaderData } from 'react-router';
 
@@ -12,7 +12,7 @@ import { SiteEnd } from './site-end.tsx';
 
 /** The names a block imports from the package that have a page of their own. */
 const partsOf = (source: string) => {
-    const names: Array<string> = /import \{([^}]*)\} from 'easyui'/.exec(source)?.[1]?.match(/\w+/g) ?? [];
+    const names: Array<string> = /import \{([^}]*)\} from 'easyuikit'/.exec(source)?.[1]?.match(/\w+/g) ?? [];
     return catalog.filter((entry) => names.includes(entry.name));
 };
 
@@ -24,7 +24,7 @@ export function BlockPage() {
 
     return (
         <>
-            <title>{`${entry.name} · Easy UI`}</title>
+            <title>{`${entry.name} · Easy UI Kit`}</title>
             <meta name="description" content={about} />
             <main id="content" className="mx-auto flex w-full max-w-wide flex-1 flex-col gap-6 px-4 py-8 pb-24 md:px-6">
                 <AppLink

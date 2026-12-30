@@ -4,7 +4,7 @@ import {
     UnderlineTabsCount,
     UnderlineTabsList,
     UnderlineTabsTrigger,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <UnderlineTabs defaultValue="members">

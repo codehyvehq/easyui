@@ -1,4 +1,4 @@
-import { Separator } from 'easyui';
+import { Separator } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex h-5 items-center gap-3 text-body text-ink-2">

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ListCard, Table, TableBody, TableCell, TableGroupRow, TableHead, TableHeader, TableRow } from 'easyui';
+import { ListCard, Table, TableBody, TableCell, TableGroupRow, TableHead, TableHeader, TableRow } from 'easyuikit';
 
 const Demo = () => (
     <ListCard aria-label="Payments by month">

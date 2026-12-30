@@ -10,7 +10,7 @@ import {
     FieldGroup,
     FieldLabel,
     Input,
-} from 'easyui';
+} from 'easyuikit';
 
 const Legal = () => (
     <>

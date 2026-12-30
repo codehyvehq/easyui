@@ -1,4 +1,4 @@
-import { BrandLogo, Button, SiteHeader } from 'easyui';
+import { BrandLogo, Button, SiteHeader } from 'easyuikit';
 
 const Demo = () => (
     <SiteHeader

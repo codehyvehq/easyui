@@ -11,7 +11,7 @@ import {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-} from 'easyui';
+} from 'easyuikit';
 import { ChevronDownIcon, CopyIcon, PencilIcon, TrashIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (

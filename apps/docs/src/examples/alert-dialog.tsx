@@ -9,7 +9,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
     Button,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <AlertDialog defaultOpen>

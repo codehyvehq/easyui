@@ -1,4 +1,4 @@
-import { Alert, AlertActions, AlertDescription, AlertTitle, Button } from 'easyui';
+import { Alert, AlertActions, AlertDescription, AlertTitle, Button } from 'easyuikit';
 import { InfoIcon, TriangleAlertIcon } from 'lucide-react';
 
 const Demo = () => (

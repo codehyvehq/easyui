@@ -1,4 +1,4 @@
-import { SortMenu, SortTags } from 'easyui';
+import { SortMenu, SortTags } from 'easyuikit';
 import { useState } from 'react';
 
 const Demo = () => {

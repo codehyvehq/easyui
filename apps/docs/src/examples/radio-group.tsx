@@ -1,4 +1,4 @@
-import { Label, RadioGroup, RadioGroupCard, RadioGroupItem } from 'easyui';
+import { Label, RadioGroup, RadioGroupCard, RadioGroupItem } from 'easyuikit';
 import { LinkIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (

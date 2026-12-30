@@ -12,7 +12,7 @@ import {
     FieldLabel,
     GoogleMark,
     Input,
-} from 'easyui';
+} from 'easyuikit';
 
 const Legal = () => (
     <>

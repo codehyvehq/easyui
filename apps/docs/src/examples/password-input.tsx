@@ -1,4 +1,4 @@
-import { PasswordInput } from 'easyui';
+import { PasswordInput } from 'easyuikit';
 
 const Demo = () => (
     <div className="max-w-sm">

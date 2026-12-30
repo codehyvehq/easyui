@@ -1,4 +1,4 @@
-import { Badge, ListCard, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from 'easyui';
+import { Badge, ListCard, Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from 'easyuikit';
 
 const Demo = () => (
     <ListCard aria-label="Invoices">

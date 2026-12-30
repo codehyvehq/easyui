@@ -1,4 +1,4 @@
-import { AppLink, Prose } from 'easyui';
+import { AppLink, Prose } from 'easyuikit';
 import { type ReactElement, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';

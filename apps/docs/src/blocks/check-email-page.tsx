@@ -1,4 +1,4 @@
-import { AppLink, AuthHeading, AuthLayout, AuthLink, BrandLogo, Button } from 'easyui';
+import { AppLink, AuthHeading, AuthLayout, AuthLink, BrandLogo, Button } from 'easyuikit';
 import { MailIcon } from 'lucide-react';
 
 const Legal = () => (

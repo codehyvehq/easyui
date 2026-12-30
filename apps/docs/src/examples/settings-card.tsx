@@ -1,4 +1,4 @@
-import { CardActions, Field, FieldControl, FieldGroup, FieldLabel, Input, SettingsCard } from 'easyui';
+import { CardActions, Field, FieldControl, FieldGroup, FieldLabel, Input, SettingsCard } from 'easyuikit';
 
 const Demo = () => (
     <SettingsCard

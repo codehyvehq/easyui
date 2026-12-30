@@ -20,7 +20,7 @@ type LinkProviderProps = {
 
 /**
  * Sets the link that every component renders. Wrap the app once. For Inertia, Next.js, React
- * Router and TanStack Router, `EasyUIProvider` from `easyui/<name>` does this.
+ * Router and TanStack Router, `EasyUIProvider` from `easyuikit/<name>` does this.
  *
  * `<LinkProvider component={RouterLink}>…</LinkProvider>`
  *

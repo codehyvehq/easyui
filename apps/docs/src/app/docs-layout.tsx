@@ -1,4 +1,4 @@
-import { AppLink } from 'easyui';
+import { AppLink } from 'easyuikit';
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 

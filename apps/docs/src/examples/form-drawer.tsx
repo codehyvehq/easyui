@@ -1,4 +1,4 @@
-import { Button, Field, FieldControl, FieldGroup, FieldLabel, FormDrawer, Input } from 'easyui';
+import { Button, Field, FieldControl, FieldGroup, FieldLabel, FormDrawer, Input } from 'easyuikit';
 import { LayersIcon } from 'lucide-react';
 import { useState } from 'react';
 

@@ -1,4 +1,4 @@
-import { SwatchPicker, SwatchPickerItem } from 'easyui';
+import { SwatchPicker, SwatchPickerItem } from 'easyuikit';
 
 const Demo = () => (
     <SwatchPicker defaultValue="blue" aria-label="Label color">

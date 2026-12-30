@@ -1,4 +1,4 @@
-import { CodeBlock, InlineCode } from 'easyui';
+import { CodeBlock, InlineCode } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex flex-col gap-3">

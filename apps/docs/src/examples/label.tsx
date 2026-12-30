@@ -1,4 +1,4 @@
-import { Checkbox, Label } from 'easyui';
+import { Checkbox, Label } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex items-center gap-2">

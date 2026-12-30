@@ -14,10 +14,10 @@ export default defineConfig(({ command }) => ({
         alias:
             command === 'serve'
                 ? [
-                      { find: /^easyui$/, replacement: file('../../packages/easyui/src/index.ts') },
+                      { find: /^easyuikit$/, replacement: file('../../packages/easyuikit/src/index.ts') },
                       {
-                          find: /^easyui\/tailwind\.css$/,
-                          replacement: file('../../packages/easyui/src/styles/tailwind.css'),
+                          find: /^easyuikit\/tailwind\.css$/,
+                          replacement: file('../../packages/easyuikit/src/styles/tailwind.css'),
                       },
                   ]
                 : [],

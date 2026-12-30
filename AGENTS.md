@@ -1,6 +1,6 @@
-# Easy UI
+# Easy UI Kit
 
-A React component library in a Turborepo. The package is `packages/easyui`; `apps/docs` shows and
+A React component library in a Turborepo. The package is `packages/easyuikit`; `apps/docs` shows and
 tests it. Everything here is public: no secrets, real people or private names, also not in examples.
 
 ## Commands
@@ -13,7 +13,7 @@ tests it. Everything here is public: no secrets, real people or private names, a
 | `pnpm generate`    | Props in the docs and the component list          |
 | `pnpm ci:checks`   | Format, lint, types, tests, build, package checks |
 
-One package: `pnpm --filter easyui test`. One test: add `-t 'part of its name'`. One example:
+One package: `pnpm --filter easyuikit test`. One test: add `-t 'part of its name'`. One example:
 `pnpm --filter docs test:visual -g ' button looks'`, after `pnpm build`.
 
 ## Rules
@@ -24,7 +24,8 @@ One package: `pnpm --filter easyui test`. One test: add `-t 'part of its name'`.
 - Draw links with `AppLink`, never `<a>`. Never read the clock, the storage or the window in the
   first render: servers draw it too.
 - Use tokens only. `bg-red-500` makes no CSS here; `bg-danger` does.
-- Never edit `apps/docs/src/generated` or `skills/easyui/references` by hand: run `pnpm generate`.
+- Never edit `apps/docs/src/generated` or `skills/easyuikit/references` by hand: run
+  `pnpm generate`.
 - Never update baseline pictures to make a test pass. Update them when the look changed on purpose,
   and look at each one.
 - A change that users of the package notice needs a changeset in `.changeset`.
@@ -33,5 +34,5 @@ One package: `pnpm --filter easyui test`. One test: add `-t 'part of its name'`.
 ## Skills
 
 In `.agents/skills`, linked from `.claude/skills`: `adding-a-component`, `checking-pixels`,
-`releasing`. The skill in `skills/easyui` is for people who build with the kit; keep it true when
+`releasing`. The skill in `skills/easyuikit` is for people who build with the kit; keep it true when
 the way to use the kit changes.

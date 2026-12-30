@@ -1,4 +1,4 @@
-import { PlanComparison } from 'easyui';
+import { PlanComparison } from 'easyuikit';
 
 const Demo = () => (
     <PlanComparison

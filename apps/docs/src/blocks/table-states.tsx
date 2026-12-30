@@ -6,7 +6,7 @@ import {
     EmptyStateDescription,
     EmptyStateTitle,
     ListCard,
-} from 'easyui';
+} from 'easyuikit';
 import { PlusIcon } from 'lucide-react';
 
 const Demo = () => {

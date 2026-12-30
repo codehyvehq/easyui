@@ -1,4 +1,4 @@
-import { BarChart } from 'easyui';
+import { BarChart } from 'easyuikit';
 
 const Demo = () => (
     <BarChart

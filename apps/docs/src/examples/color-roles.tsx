@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { cn } from 'easyui';
+import { cn } from 'easyuikit';
 
 const Demo = () => {
     const chip = (name: string, style: string) => (

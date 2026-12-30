@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, SplitButton, SplitButtonMenu } from 'easyui';
+import { Button, ButtonGroup, SplitButton, SplitButtonMenu } from 'easyuikit';
 import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, SendIcon } from 'lucide-react';
 
 const Demo = () => (

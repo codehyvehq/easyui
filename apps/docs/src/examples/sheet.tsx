@@ -11,7 +11,7 @@ import {
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <Sheet defaultOpen>

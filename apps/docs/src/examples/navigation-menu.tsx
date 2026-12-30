@@ -6,7 +6,7 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <NavigationMenu>

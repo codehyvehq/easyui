@@ -1,4 +1,4 @@
-import { CopyButton } from 'easyui';
+import { CopyButton } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex items-center gap-3">

@@ -1,4 +1,4 @@
-import { StatusDot } from 'easyui';
+import { StatusDot } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex items-center gap-6 text-body text-ink-2">

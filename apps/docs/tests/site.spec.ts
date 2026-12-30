@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('the home page shows what the kit is and leads into the docs', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await expect(page.getByText('pnpm add easyui', { exact: true })).toBeVisible();
+    await expect(page.getByText('pnpm add easyuikit', { exact: true })).toBeVisible();
     // The parts on the page are the real ones, not a picture.
     const reminders = page.getByRole('switch', { name: 'Payment reminders' });
     await reminders.click();

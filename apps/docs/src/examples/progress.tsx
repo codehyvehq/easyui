@@ -1,4 +1,4 @@
-import { Progress } from 'easyui';
+import { Progress } from 'easyuikit';
 
 const Demo = () => (
     <div className="flex max-w-sm flex-col gap-4">

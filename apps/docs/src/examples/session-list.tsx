@@ -1,4 +1,4 @@
-import { ListCard, SessionList } from 'easyui';
+import { ListCard, SessionList } from 'easyuikit';
 
 const Demo = () => (
     <ListCard aria-label="Sessions" className="max-w-xl">

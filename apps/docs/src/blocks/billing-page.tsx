@@ -20,7 +20,7 @@ import {
     SidebarAccountMenu,
     TopBarIconLink,
     UsageCard,
-} from 'easyui';
+} from 'easyuikit';
 import {
     ArrowUpIcon,
     BellIcon,

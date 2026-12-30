@@ -1,4 +1,4 @@
-import type { NavGroup } from 'easyui';
+import type { NavGroup } from 'easyuikit';
 
 import { catalog, type CatalogSection, sections } from '../catalog.ts';
 import { guides } from '../guides.ts';

@@ -1,4 +1,4 @@
-import { EntityTile, HoverCard, HoverCardContent, HoverCardTrigger } from 'easyui';
+import { EntityTile, HoverCard, HoverCardContent, HoverCardTrigger } from 'easyuikit';
 
 const Demo = () => (
     <HoverCard defaultOpen>

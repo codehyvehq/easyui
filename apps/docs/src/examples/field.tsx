@@ -8,7 +8,7 @@ import {
     FieldSuccess,
     Input,
     Textarea,
-} from 'easyui';
+} from 'easyuikit';
 
 const Demo = () => (
     <FieldGroup className="max-w-sm">

@@ -1,4 +1,4 @@
-import { PageTabs } from 'easyui';
+import { PageTabs } from 'easyuikit';
 
 const Demo = () => (
     <PageTabs

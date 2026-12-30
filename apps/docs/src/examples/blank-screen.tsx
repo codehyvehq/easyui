@@ -1,4 +1,4 @@
-import { BlankScreen } from 'easyui';
+import { BlankScreen } from 'easyuikit';
 
 const Demo = () => <BlankScreen title="Reports" description="Numbers over time, for the whole workspace." />;
 

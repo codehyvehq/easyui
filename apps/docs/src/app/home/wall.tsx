@@ -20,7 +20,7 @@ import {
     StatDelta,
     Switch,
     UsageCard,
-} from 'easyui';
+} from 'easyuikit';
 import {
     ChartColumnIcon,
     ChevronDownIcon,

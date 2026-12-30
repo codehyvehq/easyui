@@ -1,4 +1,4 @@
-import { Button, Input, SettingsCard, SettingsLayout, SettingsMenu } from 'easyui';
+import { Button, Input, SettingsCard, SettingsLayout, SettingsMenu } from 'easyuikit';
 import { CreditCardIcon, SettingsIcon, UsersIcon } from 'lucide-react';
 
 const Demo = () => (
