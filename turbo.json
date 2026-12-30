@@ -1,0 +1,39 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": ["tsconfig.json"],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
+      "outputs": ["dist/**"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "types:check": {
+      "dependsOn": ["^types:check"]
+    },
+    "test": {
+      "dependsOn": ["^test"]
+    },
+    "check:package": {
+      "dependsOn": ["build"]
+    },
+    "docs#test:visual": {
+      "dependsOn": ["build"],
+      "outputs": ["test-results/**", "playwright-report/**"]
+    },
+    "generate": {
+      "cache": false
+    },
+    "docs#generate:check": {
+      "dependsOn": ["^types:check"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/skills/easyuikit/**"]
+    }
+  }
+}

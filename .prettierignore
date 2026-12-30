@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+apps/docs/src/generated
+apps/docs/test-results
+apps/docs/playwright-report
+.turbo
+.changeset/*.md
+CHANGELOG.md
+skills/easyuikit/references

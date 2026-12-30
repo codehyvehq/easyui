@@ -1,0 +1,34 @@
+{
+  "name": "easyuikit-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "types:check": "tsc && turbo run types:check",
+    "test": "turbo run test",
+    "test:visual": "turbo run test:visual",
+    "check:package": "turbo run check:package",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "ci:checks": "pnpm format:check && tsc && turbo run lint types:check generate:check test build check:package",
+    "generate": "turbo run generate",
+    "changeset": "changeset",
+    "version-packages": "changeset version && prettier --write packages/easyuikit"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@repo/prettier-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^22.18.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT"
+}

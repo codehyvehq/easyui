@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Tailwind's file watcher has a prebuilt binary, so its install script is not needed.
+allowBuilds:
+  '@parcel/watcher': false
