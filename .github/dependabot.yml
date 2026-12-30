@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # The oldest Node the project runs on decides this one.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # Take 7 by hand, once typescript-eslint supports it.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]

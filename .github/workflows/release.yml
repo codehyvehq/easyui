@@ -97,11 +97,13 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DRY_RUN: ${{ inputs.dry-run }}
           TAG: ${{ inputs.tag }}
+          # npm takes a proof of origin from a public repository only.
+          PROVENANCE: ${{ github.event.repository.private && 'false' || 'true' }}
         run: |
           if [ "$DRY_RUN" = true ]; then
             npm publish "$RUNNER_TEMP/easyui.tgz" --access public --tag "$TAG" --dry-run
           else
-            npm publish "$RUNNER_TEMP/easyui.tgz" --access public --tag "$TAG" --provenance
+            npm publish "$RUNNER_TEMP/easyui.tgz" --access public --tag "$TAG" --provenance="$PROVENANCE"
           fi
       - name: Create the GitHub release
         if: ${{ !inputs.dry-run }}
