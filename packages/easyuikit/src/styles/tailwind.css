@@ -1,0 +1,20 @@
+/*
+ * The design system for an app that has Tailwind CSS v4 itself:
+ *
+ *   @import 'tailwindcss';
+ *   @import 'easyuikit/tailwind.css';
+ *
+ * The app then writes `bg-surface` or `text-ink-2` with the same tokens. An app without Tailwind
+ * imports the compiled `easyuikit/styles.css` instead.
+ */
+@import 'tw-animate-css';
+@import './tokens.css';
+@import './motion.css';
+@import './base.css';
+@import './print.css';
+
+/* Dark comes from the page, not from the device: `data-theme="dark"` or the class `dark` on <html>. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *));
+
+/* The components beside this folder. */
+@source "../";

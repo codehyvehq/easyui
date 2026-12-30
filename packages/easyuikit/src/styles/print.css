@@ -1,0 +1,19 @@
+/* Printed documents (PrintDocument): A4, one document per page, and nothing else on the page. */
+@page {
+    size: A4;
+    margin: 14mm;
+}
+
+@media print {
+    body:has([data-slot='print-documents']) > :not([data-slot='print-documents']) {
+        display: none !important;
+    }
+
+    [data-slot='print-document'] {
+        break-after: page;
+    }
+
+    [data-slot='print-document']:last-child {
+        break-after: auto;
+    }
+}

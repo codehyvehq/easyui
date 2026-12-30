@@ -1,0 +1,365 @@
+/*
+ * Base rules. Everything sits in @layer base so a utility on the element still wins.
+ */
+
+@layer base {
+    *,
+    ::before,
+    ::after {
+        border-color: var(--color-line);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    /* In-page links land right below a public site's sticky header (64px). */
+    html:has([data-slot='site-header']) {
+        scroll-padding-top: 4rem;
+    }
+
+    html,
+    body,
+    #root {
+        min-height: 100%;
+    }
+
+    /*
+   * Inter for everything a person reads, tabular figures so numbers align in
+   * a column, and grayscale smoothing on every surface: subpixel smoothing on
+   * macOS makes type look heavier than designed, and switching it per surface
+   * makes the same size render at two weights.
+   */
+    body {
+        margin: 0;
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+        font-variant-numeric: tabular-nums;
+        font-optical-sizing: auto;
+        font-feature-settings:
+            'rlig' 1,
+            'calt' 1;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    /*
+   * Headings default to 500 with no tracking: at 16–24px size and colour carry
+   * the hierarchy and a 600 reads as shouting. Marketing roles (text-h1,
+   * text-display) bring their own negative tracking.
+   */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: var(--font-weight-medium);
+        letter-spacing: 0;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    code,
+    kbd,
+    samp,
+    pre {
+        font-family: var(--font-mono);
+        font-size: 0.923em;
+    }
+
+    ::selection {
+        background-color: var(--color-selection);
+    }
+
+    /*
+   * One focus ring for the page, at zero specificity so a component that draws
+   * its own (ring-3 ring-ring/50, outline-none) still wins.
+   */
+    :where(a, button, select, input, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+        outline: 2px solid var(--color-ring);
+        outline-offset: 2px;
+    }
+
+    /*
+   * Elements only focused from script (dialog, sheet and menu panels, the toast list) take
+   * focus so keyboard users land inside them; the panel itself is not a control and never
+   * shows a ring. The controls inside keep theirs.
+   */
+    [tabindex='-1']:focus {
+        outline: none;
+    }
+
+    /* A control that only got focus back after Escape should not light up. */
+    [data-focus-returned]:focus-visible {
+        outline: none;
+    }
+
+    /*
+   * Cursors. Tailwind's preflight sets cursor: default on buttons; everything a person can
+   * click shows the pointer, text fields keep the I-beam, disabled controls show not-allowed.
+   * A component that needs something else (grab handles, resize rails) sets a utility, which
+   * beats this layer.
+   */
+    :is(
+    button,
+    select,
+    summary,
+    a[href],
+    input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"],
+    [role="combobox"]:not(input),
+    [role="treeitem"]
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]),
+  label[for]:not([data-disabled]),
+  /* A label wrapping a checkbox, radio, switch or select (a choice card) is one big target. */
+  label:has(
+      :is(
+          input:is([type="checkbox"], [type="radio"]),
+          select,
+          [role="checkbox"],
+          [role="radio"],
+          [role="switch"]
+        ):not(:disabled, [aria-disabled="true"], [data-disabled])
+    ):not(:has(:is(input:not([type="checkbox"], [type="radio"]), textarea))) {
+        cursor: pointer;
+    }
+
+    :is(button, select, input, textarea):disabled,
+    :is(
+        [role='button'],
+        [role='tab'],
+        [role='checkbox'],
+        [role='radio'],
+        [role='switch'],
+        [role='combobox']
+    )[aria-disabled='true'],
+    label:has(:is(input:is([type='checkbox'], [type='radio']), button):disabled) {
+        cursor: not-allowed;
+    }
+
+    /* Thin, trackless scrollbars that darken through any surface. */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-scrollbar) transparent;
+    }
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-scrollbar);
+        border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-scrollbar-hover);
+    }
+
+    /* Anchored sections clear a sticky header. */
+    [id] {
+        scroll-margin-top: 96px;
+    }
+    /* On a public site the scroll padding above already clears the header; don't add to it. */
+    html:has([data-slot='site-header']) [id] {
+        scroll-margin-top: 0;
+    }
+}
+
+/* ---- Utilities that need more than one declaration ---------------------- */
+
+/* Sizes: h-control-md, min-h-control-sm, size-control-xs, size-icon-md, h-row, h-table-row. */
+@utility h-control-* {
+    height: --value(--size-control-*);
+}
+@utility min-h-control-* {
+    min-height: --value(--size-control-*);
+}
+@utility size-control-* {
+    width: --value(--size-control-*);
+    height: --value(--size-control-*);
+}
+@utility size-icon-* {
+    width: --value(--size-icon-*);
+    height: --value(--size-icon-*);
+}
+@utility h-row {
+    height: var(--size-row);
+}
+@utility h-row-lg {
+    height: var(--size-row-lg);
+}
+@utility h-table-row {
+    height: var(--size-table-row);
+}
+@utility h-table-row-lg {
+    height: var(--size-table-row-lg);
+}
+@utility h-header {
+    height: var(--size-header);
+}
+
+/*
+ * A control keeps its size and still gives a finger 44px of height on a touch screen: an invisible
+ * area around its middle takes the press. The control sets `relative` itself. Icon buttons widen the
+ * area with `pointer-coarse:before:-inset-x-*`.
+ */
+@utility touch-target {
+    @media (pointer: coarse) {
+        &::before {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            top: 50%;
+            height: 2.75rem;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+/* Border widths. */
+@utility border-hairline {
+    border-width: var(--border-hairline);
+}
+@utility border-thin {
+    border-width: var(--border-thin);
+}
+
+/* Superellipse corners: a progressive enhancement, Chromium only, free elsewhere. */
+@utility corner-surface {
+    corner-shape: superellipse(var(--corner-surface));
+}
+@utility corner-plate {
+    corner-shape: superellipse(var(--corner-plate));
+}
+
+/* Trim a single line of text to cap height and baseline so it centres on its ink. */
+@utility trim-cap {
+    text-box: trim-both cap alphabetic;
+}
+
+/* Skeleton: a sweep, not a pulse. Combine with a bg-* fill and animate-shimmer. */
+@utility skeleton-sweep {
+    background-image: linear-gradient(
+        90deg,
+        transparent 25%,
+        color-mix(in srgb, var(--color-surface) 45%, transparent) 50%,
+        transparent 75%
+    );
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+}
+
+/* Text shimmer: the gradient clipped to the glyphs. Pair with animate-shimmer-text. */
+@utility shimmer-text {
+    background-image: linear-gradient(
+        90deg,
+        var(--shimmer-dim, var(--color-ink-3)) 0%,
+        var(--shimmer-dim, var(--color-ink-3)) 35%,
+        var(--shimmer-bright, var(--color-ink)) 50%,
+        var(--shimmer-dim, var(--color-ink-3)) 65%,
+        var(--shimmer-dim, var(--color-ink-3)) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/*
+ * Scroll-driven edge fades: the mask only appears on an edge that has content behind it. The
+ * scrolling sets the pace. The duration is there because a minifier writes 0s for a missing one.
+ */
+@utility scroll-fade-y {
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        #000 var(--scroll-fade-top),
+        #000 calc(100% - var(--scroll-fade-bottom)),
+        transparent 100%
+    );
+    animation:
+        scroll-fade-top 1ms linear both,
+        scroll-fade-bottom 1ms linear both;
+    animation-timeline: scroll(self block);
+}
+@utility scroll-fade-x {
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 var(--scroll-fade-start),
+        #000 calc(100% - var(--scroll-fade-end)),
+        transparent 100%
+    );
+    animation:
+        scroll-fade-start 1ms linear both,
+        scroll-fade-end 1ms linear both;
+    animation-timeline: scroll(self inline);
+}
+
+/* Marquee: pause on hover and focus; under reduced motion it becomes a manual scroller. */
+@utility marquee-pause {
+    &:hover > *,
+    &:focus-within > * {
+        animation-play-state: paused;
+    }
+}
+
+/* Visually hidden but read by screen readers. */
+@utility visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-fade-y,
+    .scroll-fade-x {
+        animation: none;
+        mask-image: none;
+    }
+    .marquee-pause {
+        overflow-x: auto;
+    }
+    .marquee-pause [data-marquee-clone] {
+        display: none;
+    }
+}
+
+/*
+ * On touch screens, form text is at least 16px: iOS zooms the page into any field set smaller when
+ * it takes focus, and leaves it zoomed after. Outside @layer base on purpose, so it beats the text
+ * size utilities on the controls.
+ */
+@media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+        font-size: max(16px, 1em);
+    }
+}

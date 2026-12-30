@@ -1,0 +1,706 @@
+/*
+ * Motion.
+ *
+ * Rules that shape everything below:
+ * - Exits are faster than entrances (340/240, 200/120) and use ease-in only on the way out.
+ * - Paired elements (scrim and panel) share timing.
+ * - No animated blur on large surfaces; blur is for chips, rows, tooltips, menus.
+ * - Skeletons sweep, they do not pulse.
+ * - Reduced motion keeps opacity fades and drops movement, scale and blur.
+ *
+ * `lib/motion.ts` mirrors every value here for JS-driven animation. Change both together.
+ */
+
+@theme static {
+    /* ---- Durations: duration-fast, duration-base ... (also drive tw-animate-css) ---- */
+    --duration-instant: 75ms;
+    --duration-micro: 100ms;
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-moderate: 300ms;
+    --duration-slow: 400ms;
+    --duration-slower: 700ms;
+    --duration-max: 1000ms;
+    /* Surface-specific pairs. */
+    --duration-enter: 340ms;
+    --duration-exit: 240ms;
+    --duration-exit-fast: 120ms;
+    /* Overlays (modals, sheets, drawers and their scrims): quick in, quicker out. */
+    --duration-overlay-in: 200ms;
+    --duration-overlay-out: 140ms;
+
+    /* ---- Easings: ease-standard, ease-out-quint ... ---- */
+    --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-emphasized: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-reel: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-overshoot: cubic-bezier(0.35, 1.55, 0.65, 1);
+    --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    /* Damped spring (stiffness 400, damping 30, mass 1): ~3% overshoot; sampled over 500ms, so pair it with duration-moderate or longer. */
+    --ease-spring: linear(
+        0,
+        0.0969 5%,
+        0.2982 10%,
+        0.5143 15%,
+        0.7 20%,
+        0.8394 25%,
+        0.9329 30%,
+        0.9886 35%,
+        1.0169 40%,
+        1.0274 45%,
+        1.0276 50%,
+        1.0229 55%,
+        1.0168 60%,
+        1.011 65%,
+        1.0064 70%,
+        1.0031 75%,
+        1.001 80%,
+        1
+    );
+
+    --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
+    --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+    --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
+    --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
+    --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+    --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+    --ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    --ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+    --ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+
+    /* ---- animate-* utilities ---- */
+
+    /* Entrances */
+    --animate-fade: fade 200ms var(--ease-out-quint) both;
+    --animate-fade-out: fade-out 120ms var(--ease-out-quad) both;
+    --animate-rise: rise 600ms var(--ease-out-quint) both;
+    --animate-scale-in: scale-in 200ms var(--ease-out-quint) both;
+    --animate-pop-in: pop-in 150ms var(--ease-out-quint) both;
+    --animate-slide-up: slide-up 200ms var(--ease-out-quint) both;
+    --animate-screen-in: screen-in 450ms var(--ease-reveal) both;
+    --animate-screen-out: screen-out 240ms var(--ease-in-cubic) both;
+    --animate-reveal: reveal 340ms var(--ease-reveal) backwards;
+    --animate-block-reveal: block-reveal 340ms var(--ease-reveal) backwards;
+    --animate-line-reveal: line-reveal 420ms steps(var(--n, 16), end) both;
+    --animate-stream-in: stream-in 240ms var(--ease-out-quint) backwards;
+    --animate-chip-in: chip-in 340ms var(--ease-reveal) backwards;
+    --animate-mark-in: mark-in 300ms var(--ease-out-quint) both;
+    --animate-mark-pop: mark-pop 520ms var(--ease-in-out-quad) 200ms both;
+
+    /* Overlays */
+    --animate-dialog-in: dialog-in 200ms var(--ease-out-quint) both;
+    --animate-dialog-out: dialog-out 140ms var(--ease-in-cubic) both;
+    --animate-popover-in: popover-in 140ms var(--ease-out-quint) both;
+    --animate-popover-out: popover-out 90ms var(--ease-out-quad) both;
+    --animate-tooltip-in: tooltip-in 120ms var(--ease-out-quint) both;
+    --animate-tooltip-out: tooltip-out 90ms var(--ease-out-quad) forwards;
+
+    /* Disclosure */
+    --animate-accordion-down: accordion-down 200ms var(--ease-out-quint);
+    --animate-accordion-up: accordion-up 200ms var(--ease-out-quint);
+    --animate-expand-rows: expand-rows 380ms var(--ease-out-quint) both;
+    --animate-collapse-rows: collapse-rows 240ms var(--ease-in-cubic) both;
+
+    /* Loading and live */
+    --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+    --animate-shimmer-text: shimmer-text var(--shimmer-duration, 2s) linear infinite;
+    --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+    --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+    --animate-spin-slow: spin 3s linear infinite;
+
+    /* Data */
+    --animate-bar-fill: bar-fill 700ms var(--ease-in-out-quart) 100ms both;
+    --animate-arc-fill: arc-fill 700ms var(--ease-in-out-quart) 100ms both;
+    --animate-reel-spin: reel-spin 1400ms var(--ease-reel) both;
+
+    /* Ambient (marketing) */
+    --animate-drift: drift 26s ease-in-out infinite;
+    --animate-marquee: marquee var(--marquee-duration, 46s) linear infinite;
+    --animate-sparkle: sparkle 1.5s forwards;
+    --animate-glint: glint 3s linear infinite;
+    --animate-border-sheen: border-sheen 14s linear infinite;
+
+    /* Scroll-driven edge fades (see .scroll-fade-y / .scroll-fade-x in base.css) */
+    --animate-scroll-fade-top: scroll-fade-top linear both;
+    --animate-scroll-fade-bottom: scroll-fade-bottom linear both;
+    --animate-scroll-fade-start: scroll-fade-start linear both;
+    --animate-scroll-fade-end: scroll-fade-end linear both;
+
+    @keyframes fade {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @keyframes fade-out {
+        to {
+            opacity: 0;
+        }
+    }
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(var(--rise, 16px));
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes scale-in {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes pop-in {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes slide-up {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes screen-in {
+        from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.995);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes screen-out {
+        to {
+            opacity: 0;
+            transform: translateY(10px) scale(0.995);
+        }
+    }
+    /* Content replacing a skeleton. The blur lands at 55% so WebKit's last-step snap is hidden under the fade. */
+    @keyframes reveal {
+        0% {
+            opacity: 0;
+            filter: blur(4px);
+        }
+        55% {
+            filter: blur(0);
+        }
+        100% {
+            opacity: 1;
+            filter: none;
+        }
+    }
+    @keyframes block-reveal {
+        0% {
+            opacity: 0;
+            transform: translateY(var(--rise, 8px));
+            filter: blur(var(--blur, 4px));
+        }
+        55% {
+            filter: blur(0);
+        }
+        100% {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+    }
+    /* Types a single line on: set --n to the character count. */
+    @keyframes line-reveal {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+        to {
+            clip-path: inset(0 -2px 0 0);
+        }
+    }
+    /* Streaming text: one token at a time. */
+    @keyframes stream-in {
+        from {
+            opacity: 0;
+            filter: blur(2px);
+        }
+        to {
+            opacity: 1;
+            filter: none;
+        }
+    }
+    @keyframes chip-in {
+        0% {
+            opacity: 0;
+            filter: blur(3px);
+            transform: scale(0.94);
+        }
+        55% {
+            filter: blur(0);
+        }
+        100% {
+            opacity: 1;
+            filter: none;
+            transform: none;
+        }
+    }
+    /* A 6px status dot swapping into a 12px mark: 0.5 is the size ratio. */
+    @keyframes mark-in {
+        from {
+            opacity: 0;
+            filter: blur(0.5px);
+            transform: scale(0.5);
+        }
+        to {
+            opacity: 1;
+            filter: none;
+            transform: none;
+        }
+    }
+    @keyframes mark-pop {
+        0% {
+            transform: scale(0.8);
+        }
+        62% {
+            transform: scale(1.07);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+    /*
+   * Modals arrive by opacity and blur only: a dialog that takes the page's focus should simply
+   * be there, not grow out of whatever opened it. 200ms in, 140ms out (see --animate-dialog-*).
+   */
+    @keyframes dialog-in {
+        from {
+            opacity: 0;
+            filter: blur(3px);
+        }
+        to {
+            opacity: 1;
+            filter: none;
+        }
+    }
+    @keyframes dialog-out {
+        from {
+            opacity: 1;
+            filter: none;
+        }
+        to {
+            opacity: 0;
+            filter: blur(2px);
+        }
+    }
+    /*
+   * Floating surfaces grow from the Radix transform-origin and travel a hair away from their
+   * trigger. --nudge-x / --nudge-y (-1, 0, 1) point back toward the trigger; the rules under
+   * "Side-aware nudge" below set them from Radix's data-side. Default: opened below.
+   */
+    @keyframes popover-in {
+        from {
+            opacity: 0;
+            filter: blur(2px);
+            transform: scale(0.97) translate(calc(var(--nudge-x, 0) * 2px), calc(var(--nudge-y, -1) * 2px));
+        }
+        to {
+            opacity: 1;
+            filter: none;
+            transform: none;
+        }
+    }
+    @keyframes popover-out {
+        to {
+            opacity: 0;
+            filter: blur(2px);
+            transform: scale(0.98) translate(calc(var(--nudge-x, 0) * 2px), calc(var(--nudge-y, -1) * 2px));
+        }
+    }
+    @keyframes tooltip-in {
+        from {
+            opacity: 0;
+            transform: translate(calc(var(--nudge-x, 0) * 4px), calc(var(--nudge-y, -1) * 4px)) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes tooltip-out {
+        to {
+            opacity: 0;
+            transform: translate(calc(var(--nudge-x, 0) * 4px), calc(var(--nudge-y, -1) * 4px)) scale(0.95);
+            filter: blur(4px);
+        }
+    }
+    @keyframes accordion-down {
+        from {
+            height: 0;
+        }
+        to {
+            height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height, auto));
+        }
+    }
+    @keyframes accordion-up {
+        from {
+            height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height, auto));
+        }
+        to {
+            height: 0;
+        }
+    }
+    /* Height-free disclosure: animate a grid row from 0fr to 1fr. */
+    @keyframes expand-rows {
+        from {
+            grid-template-rows: 0fr;
+        }
+        to {
+            grid-template-rows: 1fr;
+        }
+    }
+    @keyframes collapse-rows {
+        from {
+            grid-template-rows: 1fr;
+        }
+        to {
+            grid-template-rows: 0fr;
+        }
+    }
+    /* Skeleton sweep: pair with .skeleton-sweep (base.css) for the gradient. */
+    @keyframes shimmer {
+        from {
+            background-position: 150% 0;
+        }
+        to {
+            background-position: -150% 0;
+        }
+    }
+    @keyframes shimmer-text {
+        from {
+            background-position-x: 200%;
+        }
+        to {
+            background-position-x: 0%;
+        }
+    }
+    @keyframes pulse-ring {
+        0%,
+        100% {
+            box-shadow: 0 0 0 0 color-mix(in srgb, var(--pulse-color, var(--color-brand)) 50%, transparent);
+        }
+        70% {
+            box-shadow: 0 0 0 6px transparent;
+        }
+    }
+    @keyframes caret-blink {
+        0%,
+        70%,
+        100% {
+            opacity: 1;
+        }
+        20%,
+        50% {
+            opacity: 0;
+        }
+    }
+    @keyframes bar-fill {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+    /* For an SVG stroke with pathLength="1" and stroke-dasharray="1". */
+    @keyframes arc-fill {
+        from {
+            stroke-dashoffset: 1;
+        }
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    @keyframes reel-spin {
+        from {
+            transform: translateY(0);
+            filter: blur(var(--reel-blur, 3px));
+        }
+        to {
+            transform: translateY(var(--reel-rest-y, 0));
+            filter: none;
+        }
+    }
+    @keyframes drift {
+        0%,
+        100% {
+            transform: translate(0, 0) scale(1);
+        }
+        50% {
+            transform: translate(28px, -22px) scale(1.05);
+        }
+    }
+    /* The track holds the list twice and slides half its width, so the loop has no seam. */
+    @keyframes marquee {
+        from {
+            transform: translate3d(0, 0, 0);
+        }
+        to {
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+    @keyframes sparkle {
+        0% {
+            transform: scale(0);
+        }
+        50% {
+            transform: scale(1);
+        }
+        100% {
+            transform: scale(0);
+        }
+    }
+    @keyframes glint {
+        from {
+            transform: translateX(115%);
+        }
+        to {
+            transform: translateX(-115%);
+        }
+    }
+    @keyframes border-sheen {
+        0%,
+        100% {
+            background-position: 0% 0%;
+        }
+        50% {
+            background-position: 100% 100%;
+        }
+    }
+    @keyframes scroll-fade-top {
+        0% {
+            --scroll-fade-top: 0px;
+        }
+        12%,
+        100% {
+            --scroll-fade-top: var(--scroll-fade, 24px);
+        }
+    }
+    @keyframes scroll-fade-bottom {
+        0%,
+        88% {
+            --scroll-fade-bottom: var(--scroll-fade, 24px);
+        }
+        100% {
+            --scroll-fade-bottom: 0px;
+        }
+    }
+    @keyframes scroll-fade-start {
+        0% {
+            --scroll-fade-start: 0px;
+        }
+        12%,
+        100% {
+            --scroll-fade-start: var(--scroll-fade, 24px);
+        }
+    }
+    @keyframes scroll-fade-end {
+        0%,
+        88% {
+            --scroll-fade-end: var(--scroll-fade, 24px);
+        }
+        100% {
+            --scroll-fade-end: 0px;
+        }
+    }
+}
+
+/* Named durations set both transition-duration and tw-animate-css's --tw-duration. */
+@utility duration-* {
+    --tw-duration: --value(--duration-*);
+    transition-duration: --value(--duration-*);
+}
+
+/* Stagger: put `--i` (index) on each child, then `stagger` on the child. Step via --stagger. */
+@utility stagger {
+    animation-delay: calc(var(--i, 0) * var(--stagger, 40ms) + var(--stagger-base, 0ms));
+}
+@utility stagger-fast {
+    --stagger: 30ms;
+}
+@utility stagger-slow {
+    --stagger: 80ms;
+}
+
+/* Press: the 0.97 scale every button-shaped control uses on :active. */
+@utility press {
+    transition-property: transform, background-color, box-shadow, color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out);
+    &:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+}
+
+@property --scroll-fade-top {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --scroll-fade-bottom {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --scroll-fade-start {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+@property --scroll-fade-end {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+/*
+ * WebKit renders an animated blur in a few discrete steps. Drop the filter there and keep the
+ * fade and movement.
+ */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+    .animate-reveal,
+    .animate-chip-in,
+    .animate-block-reveal,
+    .animate-stream-in,
+    [class*='animate-popover-in'],
+    [class*='animate-popover-out'],
+    [class*='animate-tooltip-out'],
+    [class*='animate-dialog-in'],
+    [class*='animate-dialog-out'] {
+        filter: none !important;
+    }
+}
+
+/*
+ * Side-aware nudge for the popover and tooltip keyframes. Overlays apply those utilities
+ * behind a state variant (data-[state=open]:animate-popover-in), so match on the class text.
+ */
+[data-side][class*='animate-popover-'],
+[data-side][class*='animate-tooltip-'] {
+    --nudge-x: 0;
+    --nudge-y: -1;
+    &[data-side='top'] {
+        --nudge-y: 1;
+    }
+    &[data-side='left'] {
+        --nudge-x: 1;
+        --nudge-y: 0;
+    }
+    &[data-side='right'] {
+        --nudge-x: -1;
+        --nudge-y: 0;
+    }
+}
+
+/*
+ * Reduced motion: keep fades, drop movement, scale and blur.
+ * - Overlays run as plain fades. Overlays apply their utilities behind a state variant, so the
+ *   class-text selectors are keyed to the matching data-state (an open panel also carries the
+ *   closed-state class, and vice versa).
+ * - Loops (shimmer, marquee, drift, spin, pulse) stop.
+ * - Transitions on transform collapse; colour and opacity transitions keep running.
+ */
+@media (prefers-reduced-motion: reduce) {
+    .animate-rise,
+    .animate-scale-in,
+    .animate-pop-in,
+    .animate-slide-up,
+    .animate-screen-in,
+    .animate-reveal,
+    .animate-block-reveal,
+    .animate-stream-in,
+    .animate-chip-in,
+    .animate-mark-in,
+    .animate-dialog-in,
+    .animate-popover-in,
+    .animate-tooltip-in,
+    [data-state='open'][class*='animate-popover-in'],
+    [data-state='open'][class*='animate-dialog-in'] {
+        animation-name: fade !important;
+    }
+    .animate-screen-out,
+    .animate-dialog-out,
+    .animate-popover-out,
+    .animate-tooltip-out,
+    [data-state='closed'][class*='animate-popover-out'],
+    [data-state='closed'][class*='animate-dialog-out'],
+    [data-state='closed'][class*='animate-tooltip-out'] {
+        animation-name: fade-out !important;
+    }
+    .animate-mark-pop,
+    .animate-reel-spin,
+    .animate-line-reveal,
+    .animate-bar-fill,
+    .animate-arc-fill,
+    .animate-sparkle {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+    }
+    .animate-shimmer,
+    .animate-shimmer-text,
+    .animate-pulse-ring,
+    .animate-spin-slow,
+    .animate-drift,
+    .animate-marquee,
+    .animate-glint,
+    .animate-border-sheen,
+    .animate-caret-blink {
+        animation: none !important;
+    }
+    /* tw-animate-css enter/exit: keep the fade, zero the travel. */
+    .animate-in,
+    .animate-out,
+    [class*=':animate-in'],
+    [class*=':animate-out'] {
+        --tw-enter-scale: 1 !important;
+        --tw-exit-scale: 1 !important;
+        --tw-enter-translate-x: 0 !important;
+        --tw-enter-translate-y: 0 !important;
+        --tw-exit-translate-x: 0 !important;
+        --tw-exit-translate-y: 0 !important;
+        --tw-enter-blur: 0 !important;
+        --tw-exit-blur: 0 !important;
+    }
+    .press:active {
+        transform: none;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+}
